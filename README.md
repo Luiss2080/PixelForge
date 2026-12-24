@@ -29,6 +29,16 @@ Estado inicial de la aplicación (tema oscuro), capturado desde la build de prod
 
 Flujo de uso: `Cargar` (o arrastrar y soltar) → ajustar sliders o filtros de un clic → `Marca` opcional → `Exportar`.
 
+### 📱 Más capturas
+
+La imagen usada es un paisaje sintético generado para la demostración. Pulsa una imagen para verla en grande.
+
+| | |
+|:---:|:---:|
+| <a href="docs/screenshots/imagen-cargada.png"><img src="docs/screenshots/imagen-cargada.png" alt="Paisaje de ejemplo en el lienzo con el panel Filtros Pro a la izquierda" width="420" /></a><br /><sub>Imagen cargada: sliders a la izquierda, lienzo al centro y dock inferior</sub> | <a href="docs/screenshots/ajustes-filtros.png"><img src="docs/screenshots/ajustes-filtros.png" alt="Paisaje con colores alterados: brillo 110 %, contraste 130 %, saturación 170 % y tono 300°" width="420" /></a><br /><sub>Ajustes de brillo, contraste, saturación y tono aplicados en vivo</sub> |
+| <a href="docs/screenshots/blanco-y-negro.png"><img src="docs/screenshots/blanco-y-negro.png" alt="Paisaje en escala de grises con la marca de agua © Demo PixelForge" width="420" /></a><br /><sub>Filtro Blanco y Negro más marca de agua; el historial va por 3/3</sub> | <a href="docs/screenshots/marca-de-agua.png"><img src="docs/screenshots/marca-de-agua.png" alt="Ventana Añadir Marca de Agua con un campo de texto" width="420" /></a><br /><sub>Texto de la marca de agua antes de aplicarla</sub> |
+| <a href="docs/screenshots/exportar.png"><img src="docs/screenshots/exportar.png" alt="Ventana Exportación Pro con botones PNG, JPG y WebP" width="420" /></a><br /><sub>Exportación a PNG, JPG o WebP</sub> |  |
+
 ## ✨ Características
 
 | Característica | Detalle |
@@ -115,6 +125,7 @@ Los tests usan un canvas simulado (`vitest-canvas-mock`): no comprueban el resul
 
 ## 🚧 Lo que todavía no existe
 
+- **Contraste del tema claro:** los botones «Invertir Colores», «Blanco y Negro», «JPG» y «WebP» quedan con texto blanco sobre fondo blanco y casi no se leen; en el tema oscuro se ven bien.
 - Los sliders (brillo, contraste, etc.), la rotación y el zoom no se registran en el historial.
 - `sepiaPixel` y `binarizePixel` existen y están probadas, pero **no tienen botón** en la interfaz.
 - Los tests no cubren la carga real de una imagen ni el resultado píxel a píxel (sí comprueban, con el canvas simulado, que exportar, la marca de agua y encadenar filtros ya no redibujan la imagen original sobre los píxeles filtrados).
