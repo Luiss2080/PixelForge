@@ -10,9 +10,10 @@
   <p>
     <a href="#-inicio-rápido">Inicio rápido</a> ·
     <a href="#-características">Características</a> ·
-    <a href="#-arquitectura">Arquitectura</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
     <a href="#-pruebas">Pruebas</a> ·
-    <a href="#-lo-que-todavía-no-existe">Limitaciones</a>
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
   </p>
 </div>
 
@@ -26,18 +27,28 @@ Estado inicial de la aplicación (tema oscuro), capturado desde la build de prod
   <img src="docs/screenshots/editor-vacio.png" width="820" alt="PixelForge en su estado inicial: zona para arrastrar una imagen y dock inferior con Cargar, Deshacer, Rehacer, Rotar, Marca, Acercar, Alejar y Exportar" />
 </p>
 
-
 Flujo de uso: `Cargar` (o arrastrar y soltar) → ajustar sliders o filtros de un clic → `Marca` opcional → `Exportar`.
 
 ### 📱 Más capturas
 
 La imagen usada es un paisaje sintético generado para la demostración. Pulsa una imagen para verla en grande.
 
-| | |
-|:---:|:---:|
-| <a href="docs/screenshots/imagen-cargada.png"><img src="docs/screenshots/imagen-cargada.png" alt="Paisaje de ejemplo en el lienzo con el panel Filtros Pro a la izquierda" width="420" /></a><br /><sub>Imagen cargada: sliders a la izquierda, lienzo al centro y dock inferior</sub> | <a href="docs/screenshots/ajustes-filtros.png"><img src="docs/screenshots/ajustes-filtros.png" alt="Paisaje con colores alterados: brillo 110 %, contraste 130 %, saturación 170 % y tono 300°" width="420" /></a><br /><sub>Ajustes de brillo, contraste, saturación y tono aplicados en vivo</sub> |
-| <a href="docs/screenshots/blanco-y-negro.png"><img src="docs/screenshots/blanco-y-negro.png" alt="Paisaje en escala de grises con la marca de agua © Demo PixelForge" width="420" /></a><br /><sub>Filtro Blanco y Negro más marca de agua; el historial va por 3/3</sub> | <a href="docs/screenshots/marca-de-agua.png"><img src="docs/screenshots/marca-de-agua.png" alt="Ventana Añadir Marca de Agua con un campo de texto" width="420" /></a><br /><sub>Texto de la marca de agua antes de aplicarla</sub> |
-| <a href="docs/screenshots/exportar.png"><img src="docs/screenshots/exportar.png" alt="Ventana Exportación Pro con botones PNG, JPG y WebP" width="420" /></a><br /><sub>Exportación a PNG, JPG o WebP</sub> |  |
+<table>
+  <tr>
+    <td align="center" valign="top" width="100%"><a href="docs/screenshots/imagen-cargada.png"><img src="docs/screenshots/imagen-cargada.png" width="100%" alt="Paisaje de ejemplo en el lienzo con el panel Filtros Pro a la izquierda" /></a><br /><sub>Imagen cargada: sliders a la izquierda, lienzo al centro y dock inferior</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/ajustes-filtros.png"><img src="docs/screenshots/ajustes-filtros.png" width="100%" alt="Paisaje con colores alterados: brillo 110 %, contraste 130 %, saturación 170 % y tono 300°" /></a><br /><sub>Ajustes de brillo, contraste, saturación y tono aplicados en vivo</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/blanco-y-negro.png"><img src="docs/screenshots/blanco-y-negro.png" width="100%" alt="Paisaje en escala de grises con la marca de agua © Demo PixelForge" /></a><br /><sub>Filtro Blanco y Negro más marca de agua; el historial va por 3/3</sub></td>
+  </tr>
+  <tr>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/marca-de-agua.png"><img src="docs/screenshots/marca-de-agua.png" width="100%" alt="Ventana Añadir Marca de Agua con un campo de texto" /></a><br /><sub>Texto de la marca de agua antes de aplicarla</sub></td>
+    <td align="center" valign="top" width="50%"><a href="docs/screenshots/exportar.png"><img src="docs/screenshots/exportar.png" width="100%" alt="Ventana Exportación Pro con botones PNG, JPG y WebP" /></a><br /><sub>Exportación a PNG, JPG o WebP</sub></td>
+  </tr>
+</table>
 
 ## ✨ Características
 
@@ -132,6 +143,10 @@ Los tests usan un canvas simulado (`vitest-canvas-mock`): no comprueban el resul
 - La marca de agua tiene tamaño, color, opacidad y posición fijos.
 - `docs/manual_de_uso.md` menciona procesamiento con aceleración de hardware en imágenes 4K sin medición que lo respalde.
 - Sin pruebas E2E.
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Para errores o ideas, abre un [issue](../../issues/new). Para cambios de código, haz un fork, crea una rama y envía un pull request explicando qué cambia y cómo lo probaste.
 
 ## 📄 Licencia
 
