@@ -17,7 +17,7 @@ export default function BandaCierre() {
   const mensaje = `Hola PixelForge, necesito ${texto.trim() || EJEMPLOS[i]}.`;
 
   return (
-    <div className="grid items-center gap-8 py-12 lg:grid-cols-2">
+    <div id="cierre" className="grid scroll-mt-24 items-center gap-8 py-12 lg:grid-cols-2">
       <div className="text-center lg:text-left">
         <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">Cuéntanos tu foto.<br /><span className="texto-brasa">Armamos la receta.</span></h2>
         <p className="mt-3 text-hueso/75">Completa la frase y seguimos la charla por WhatsApp.</p>

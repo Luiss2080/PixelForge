@@ -8,7 +8,6 @@ import Recetas from './Recetas';
 import Planes from './Planes';
 import Testimonios from './Testimonios';
 import Preguntas from './Preguntas';
-import CierreWhatsApp from './CierreWhatsApp';
 import Footer from './Footer';
 import Mascota from './Mascota';
 
@@ -26,7 +25,6 @@ export default function WebPublica({ ruta, ir }) {
         <Planes />
         <Testimonios />
         <Preguntas />
-        <CierreWhatsApp />
       </main>
       <Footer ruta={ruta} ir={ir} />
       <Mascota />
