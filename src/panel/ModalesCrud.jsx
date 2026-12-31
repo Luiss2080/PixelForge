@@ -5,8 +5,8 @@ import Boton from '../components/Boton';
 
 const campoCls = 'w-full rounded-xl border border-carbon/20 bg-white px-3.5 py-2.5 text-base focus:border-brasa focus:outline-none focus:ring-2 focus:ring-brasa/30';
 
-const Dato = ({ k, children }) => (
-  <div className="grid gap-0.5 rounded-xl bg-carbon/5 px-4 py-3 text-center">
+const Dato = ({ k, children, ancho }) => (
+  <div className={`${ancho ? 'sm:col-span-2 ' : ''}grid gap-0.5 rounded-xl bg-carbon/5 px-4 py-3 text-center`}>
     <dt className="text-xs font-extrabold uppercase tracking-wider text-ascua">{k}</dt>
     <dd className="break-words font-semibold">{children}</dd>
   </div>
@@ -68,7 +68,7 @@ export function ModalVer({ config, item, onEditar, onClose, puedeEditar }) {
       lateral={<ul className="grid gap-1.5 rounded-2xl bg-black/20 p-4 text-sm">{d.lateral.map(([k, v]) => <li key={k} className="flex justify-between gap-3"><span>{k}</span><strong className="text-right">{v}</strong></li>)}</ul>}
       onClose={onClose}
       pie={<><Boton variante="suave" onClick={onClose}>Cerrar</Boton>{config.puedeEditar !== false && <Boton icono={Pencil} disabled={!puedeEditar} onClick={onEditar}>Editar</Boton>}</>}>
-      <dl className="grid gap-3 sm:grid-cols-2">{d.secciones.map(([k, v]) => <Dato key={k} k={k}>{v}</Dato>)}</dl>
+      <dl className="grid gap-3 sm:grid-cols-2">{d.secciones.map(([k, v], i) => <Dato key={k} k={k} ancho={i === d.secciones.length - 1 && d.secciones.length % 2 === 1}>{v}</Dato>)}</dl>
     </Modal>
   );
 }
