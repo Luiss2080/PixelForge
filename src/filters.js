@@ -85,3 +85,48 @@ export function applyFilterToImageData(imageData, filterFn) {
   }
   return imageData;
 }
+
+/** Ajustes neutros: la imagen tal como entra al yunque. */
+export const AJUSTES_BASE = { brillo: 100, contraste: 100, saturacion: 100, tono: 0, desenfoque: 0, rotacion: 0 };
+
+/**
+ * Cadena de filtro CSS (también sirve para `ctx.filter` del canvas).
+ * @param {Partial<typeof AJUSTES_BASE>} a
+ * @returns {string}
+ */
+export function cssFilter(a = {}) {
+  const v = { ...AJUSTES_BASE, ...a };
+  return `brightness(${v.brillo}%) contrast(${v.contraste}%) saturate(${v.saturacion}%) hue-rotate(${v.tono}deg) blur(${v.desenfoque}px)`;
+}
+
+/** Filtros de un clic por píxel, por identificador. */
+export const FILTROS_PIXEL = {
+  gris: grayscalePixel,
+  sepia: sepiaPixel,
+  negativo: invertPixel,
+  binario: (r, g, b) => binarizePixel(r, g, b, 128),
+};
+
+/** Aplica un filtro de un clic al `ImageData`; «ninguno» lo deja intacto. */
+export function aplicarFiltro(imageData, id) {
+  const fn = FILTROS_PIXEL[id];
+  return fn ? applyFilterToImageData(imageData, fn) : imageData;
+}
+
+/**
+ * «Temperatura de forja»: qué tan trabajada está la imagen, de 0 (virgen) a 100 (al rojo vivo).
+ * Es la idea propia de PixelForge: un indicador único que resume todos los ajustes.
+ */
+export function temperaturaForja(a = {}, filtro = 'ninguno') {
+  const v = { ...AJUSTES_BASE, ...a };
+  const suma = Math.abs(v.brillo - 100) / 100 + Math.abs(v.contraste - 100) / 100 + Math.abs(v.saturacion - 100) / 100
+    + Math.abs(v.tono) / 180 + v.desenfoque / 10 + (filtro !== 'ninguno' ? 0.5 : 0);
+  return Math.min(100, Math.round(suma * 60));
+}
+
+export function nombreTemperatura(t) {
+  if (t === 0) return 'Fría';
+  if (t < 25) return 'Tibia';
+  if (t < 60) return 'Caliente';
+  return 'Al rojo vivo';
+}
