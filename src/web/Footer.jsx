@@ -48,9 +48,9 @@ export default function Footer({ ruta, ir }) {
           <div>
             <Titulo>Legal</Titulo>
             <ul className="grid justify-items-center gap-3">
-              <li className="group"><Fila icono={Shield}>Privacidad</Fila></li>
-              <li className="group"><Fila icono={FileText}>Términos</Fila></li>
-              <li className="group"><Fila icono={Cookie}>Cookies</Fila></li>
+              <li className="group"><a href="#/privacidad"><Fila icono={Shield}>Privacidad</Fila></a></li>
+              <li className="group"><a href="#/terminos"><Fila icono={FileText}>Términos</Fila></a></li>
+              <li className="group"><a href="#/cookies"><Fila icono={Cookie}>Cookies</Fila></a></li>
             </ul>
           </div>
         </div>
