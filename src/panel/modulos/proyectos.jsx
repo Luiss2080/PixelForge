@@ -1,15 +1,14 @@
 import { FolderOpen, User, Ruler, HardDrive, Flag, CalendarClock, CheckCircle2, FileEdit, Hammer } from 'lucide-react';
-import { PROYECTOS, ESTADOS_PROYECTO, FORMATOS } from '../../datos/proyectos';
+import { PROYECTOS, ESTADOS_PROYECTO, FORMATOS, etiquetaEstado } from '../../datos/proyectos';
 import { PLANTILLAS } from '../../datos/plantillas';
 import { leerValor } from '../../lib/store';
 import { porFechaDesc, porTexto, porNumeroDesc } from '../../lib/lista';
 import { formatearFechaHora, formatearPeso, hace } from '../../lib/fechas';
 import Boton from '../../components/Boton';
 
-export const etiquetaEstado = (id) => ESTADOS_PROYECTO.find((e) => e.id === id)?.etiqueta ?? 'Sin estado';
 const claseEstado = (id) => ESTADOS_PROYECTO.find((e) => e.id === id)?.clase ?? '';
 const nombreReceta = (id) => leerValor('plantillas', PLANTILLAS).find((p) => p.id === id)?.nombre ?? 'Sin receta';
-const Pastilla = ({ id }) => <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-extrabold ${claseEstado(id)}`}>{etiquetaEstado(id)}</span>;
+const pastilla = (id) => <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-xs font-extrabold ${claseEstado(id)}`}>{etiquetaEstado(id)}</span>;
 
 const campos = [
   { id: 'nombre', etiqueta: 'Nombre del proyecto', requerido: true, ancho: 'completo', ejemplo: 'Fotos del catálogo de verano' },
@@ -49,7 +48,7 @@ export const proyectosConfig = {
     { id: 'cliente', titulo: 'Cliente', icono: User, render: (x) => x.cliente },
     { id: 'medidas', titulo: 'Medidas', icono: Ruler, render: (x) => <span className="whitespace-nowrap">{x.ancho} × {x.alto} · {x.formato}</span> },
     { id: 'peso', titulo: 'Peso', icono: HardDrive, render: (x) => <span className="whitespace-nowrap">{formatearPeso(x.peso)}</span> },
-    { id: 'estado', titulo: 'Estado', icono: Flag, render: (x) => <Pastilla id={x.estado} /> },
+    { id: 'estado', titulo: 'Estado', icono: Flag, render: (x) => pastilla(x.estado) },
     { id: 'actualizado', titulo: 'Actualizado', icono: CalendarClock, render: (x) => hace(x.actualizado) },
   ],
   campos,

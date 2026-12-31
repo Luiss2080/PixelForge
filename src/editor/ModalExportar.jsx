@@ -6,30 +6,30 @@ import Control from '../components/Control';
 import { FORMATOS_EXPORTACION, blobDesdeCanvas } from './render';
 import { formatearPeso } from '../lib/fechas';
 
-export default function ModalExportar({ canvas, nombre, onClose, onExportado }) {
+export default function ModalExportar({ canvasRef, medidas, nombre, onClose, onExportado }) {
   const [formato, setFormato] = useState(FORMATOS_EXPORTACION[0]);
   const [calidad, setCalidad] = useState(90);
   const [peso, setPeso] = useState(null);
 
   useEffect(() => {
     let vivo = true;
-    blobDesdeCanvas(canvas, formato, calidad / 100).then((b) => vivo && setPeso(b ? Math.round(b.size / 1024) : null));
+    blobDesdeCanvas(canvasRef.current, formato, calidad / 100).then((b) => vivo && setPeso(b ? Math.round(b.size / 1024) : null));
     return () => { vivo = false; };
-  }, [canvas, formato, calidad]);
+  }, [canvasRef, formato, calidad]);
 
   const descargar = async () => {
-    const blob = await blobDesdeCanvas(canvas, formato, calidad / 100);
+    const blob = await blobDesdeCanvas(canvasRef.current, formato, calidad / 100);
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url; a.download = `${nombre}.${formato.ext}`; a.click();
     URL.revokeObjectURL(url);
-    onExportado({ formato: formato.etiqueta, calidad, peso: Math.round(blob.size / 1024), ancho: canvas.width, alto: canvas.height });
+    onExportado({ formato: formato.etiqueta, calidad, peso: Math.round(blob.size / 1024), ancho: medidas.w, alto: medidas.h });
     onClose();
   };
 
   return (
     <Modal titulo="Exportar imagen" subtitulo="Elige formato y calidad" icono={Download} onClose={onClose}
-      lateral={<dl className="grid gap-2 rounded-2xl bg-black/20 p-4 text-sm"><div className="flex justify-between"><dt>Medidas</dt><dd className="font-bold">{canvas.width} × {canvas.height} px</dd></div><div className="flex justify-between"><dt>Peso estimado</dt><dd className="font-bold">{peso == null ? 'Calculando…' : formatearPeso(peso)}</dd></div></dl>}
+      lateral={<dl className="grid gap-2 rounded-2xl bg-black/20 p-4 text-sm"><div className="flex justify-between"><dt>Medidas</dt><dd className="font-bold">{medidas.w} × {medidas.h} px</dd></div><div className="flex justify-between"><dt>Peso estimado</dt><dd className="font-bold">{peso == null ? 'Calculando…' : formatearPeso(peso)}</dd></div></dl>}
       pie={<><Boton variante="suave" onClick={onClose}>Cancelar</Boton><Boton icono={Download} onClick={descargar}>Descargar</Boton></>}>
       <div className="grid gap-5">
         <fieldset className="grid gap-2">

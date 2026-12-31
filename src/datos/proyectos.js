@@ -24,3 +24,4 @@ export const ESTADOS_PROYECTO = [
   { id: 'archivado', etiqueta: 'Archivado', clase: 'bg-stone-200 text-stone-700' },
 ];
 export const FORMATOS = ['JPG', 'PNG', 'WebP'];
+export const etiquetaEstado = (id) => ESTADOS_PROYECTO.find((e) => e.id === id)?.etiqueta ?? 'Sin estado';

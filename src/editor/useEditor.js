@@ -11,7 +11,7 @@ export function useEditor() {
   const [futuro, setFuturo] = useState([]);
   const base = useRef(null);
   const actual = useRef(estado);
-  actual.current = estado;
+  useEffect(() => { actual.current = estado; }, [estado]);
 
   const cambiar = useCallback((parcial) => {
     if (!base.current) base.current = actual.current;

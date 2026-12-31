@@ -9,7 +9,7 @@ import { HISTORIAL, TIPOS_HISTORIAL } from '../datos/historial';
 import { temperaturaForja } from '../filters';
 import { hace } from '../lib/fechas';
 import { porFechaDesc } from '../lib/lista';
-import { etiquetaEstado } from './modulos/proyectos';
+import { etiquetaEstado } from '../datos/proyectos';
 
 export default function Resumen() {
   const { sesion } = useSesion();

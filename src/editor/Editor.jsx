@@ -30,6 +30,7 @@ export default function Editor({ ruta }) {
   const [modal, setModal] = useState(null);
   const [aviso, setAviso] = useState(null);
   const [arrastrando, setArrastrando] = useState(false);
+  const [medidas, setMedidas] = useState({ w: 0, h: 0 });
   const { sesion } = useSesion();
   const recetas = useColeccion('plantillas', PLANTILLAS);
   const proyectos = useColeccion('proyectos', PROYECTOS);
@@ -43,7 +44,7 @@ export default function Editor({ ruta }) {
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { cargar(MUESTRA.src, MUESTRA.nombre); }, [cargar]);
-  useEffect(() => { if (img) dibujar(canvasRef.current, img, estado, original); }, [img, estado, original]);
+  useEffect(() => { if (img) setMedidas(dibujar(canvasRef.current, img, estado, original)); }, [img, estado, original]);
 
   const aplicarReceta = useCallback((p) => aplicar({ ajustes: { brillo: p.brillo, contraste: p.contraste, saturacion: p.saturacion, tono: p.tono, desenfoque: p.desenfoque }, filtro: p.filtro }), [aplicar]);
   useEffect(() => {
@@ -65,7 +66,7 @@ export default function Editor({ ruta }) {
     setAviso({ tipo: 'ok', texto: 'Imagen exportada. Quedó registrada en tu historial.' });
   };
   const pedirGuardar = (tipo) => (sesion ? setModal(tipo) : setAviso({ tipo: 'error', texto: 'Entra a tu espacio para guardar. Es una cuenta de ejemplo y toma unos segundos.' }));
-  const resumen = [['Medidas', `${canvasRef.current?.width ?? 0} × ${canvasRef.current?.height ?? 0} px`], ['Brillo', `${estado.ajustes.brillo} %`], ['Contraste', `${estado.ajustes.contraste} %`], ['Saturación', `${estado.ajustes.saturacion} %`]];
+  const resumen = [['Medidas', `${medidas.w} × ${medidas.h} px`], ['Brillo', `${estado.ajustes.brillo} %`], ['Contraste', `${estado.ajustes.contraste} %`], ['Saturación', `${estado.ajustes.saturacion} %`]];
 
   const guardar = ({ nombre: n, categoria }) => {
     const a = estado.ajustes;
@@ -73,7 +74,7 @@ export default function Editor({ ruta }) {
       recetas.crear({ nombre: n, categoria, brillo: a.brillo, contraste: a.contraste, saturacion: a.saturacion, tono: a.tono, desenfoque: a.desenfoque, filtro: estado.filtro, usos: 0, estado: 'activa', creada: new Date().toISOString(), descripcion: 'Receta creada desde el editor.' });
       agregarHistorial(HISTORIAL, { tipo: 'plantilla', proyecto: n, detalle: 'Creó una receta desde el editor.', usuario: quien });
     } else {
-      proyectos.crear({ nombre: n, cliente: 'Cliente de ejemplo', ci: '1000001 SC', telefono: '+591 70000020', formato: 'JPG', ancho: canvasRef.current.width, alto: canvasRef.current.height, peso: 900, estado: 'borrador', plantillaId: null, nota: 'Guardado desde el editor.', actualizado: new Date().toISOString() });
+      proyectos.crear({ nombre: n, cliente: 'Cliente de ejemplo', ci: '1000001 SC', telefono: '+591 70000020', formato: 'JPG', ancho: medidas.w, alto: medidas.h, peso: 900, estado: 'borrador', plantillaId: null, nota: 'Guardado desde el editor.', actualizado: new Date().toISOString() });
       agregarHistorial(HISTORIAL, { tipo: 'edicion', proyecto: n, detalle: 'Guardó el proyecto desde el editor.', usuario: quien });
     }
     setModal(null);
@@ -125,7 +126,7 @@ export default function Editor({ ruta }) {
           <PanelAjustes editor={editor} recetas={recetas.items} onAplicarReceta={aplicarReceta} onGuardarReceta={() => pedirGuardar('receta')} />
         </aside>
       </div>
-      {modal === 'exportar' && <ModalExportar canvas={canvasRef.current} nombre={nombre} onClose={() => setModal(null)} onExportado={exportado} />}
+      {modal === 'exportar' && <ModalExportar canvasRef={canvasRef} medidas={medidas} nombre={nombre} onClose={() => setModal(null)} onExportado={exportado} />}
       {(modal === 'proyecto' || modal === 'receta') && <ModalGuardar tipo={modal} nombreInicial={nombre} resumen={resumen} onGuardar={guardar} onClose={() => setModal(null)} />}
     </div>
   );
