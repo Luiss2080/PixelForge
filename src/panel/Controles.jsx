@@ -8,8 +8,8 @@ export default function Controles({ nombre, busqueda, onBusqueda, filtros, valor
   return (
     <section aria-label={`Control de ${nombre}`} className="rounded-3xl border border-carbon/10 bg-white p-4 shadow-sm">
       <h2 className="mb-3 flex items-center justify-center gap-2 text-lg font-extrabold"><SlidersHorizontal className="size-5 text-brasa" aria-hidden="true" />Control de {nombre}</h2>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[2fr_repeat(auto-fit,minmax(9rem,1fr))]">
-        <label className="relative block">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <label className="relative block lg:col-span-2">
           <span className="sr-only">Buscar</span>
           <Search className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-carbon/50" aria-hidden="true" />
           <input type="search" value={busqueda} onChange={(e) => onBusqueda(e.target.value)} placeholder={`Buscar ${nombre}…`} className={`${sel} pl-10`} />
