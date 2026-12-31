@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000">
+<defs>
+<radialGradient id="f" cx=".5" cy=".62" r=".7"><stop offset="0" stop-color="#ffb020"/><stop offset=".35" stop-color="#e24a12"/><stop offset="1" stop-color="#1a110c"/></radialGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8aa0b8"/><stop offset=".5" stop-color="#4b5c70"/><stop offset="1" stop-color="#232c38"/></linearGradient>
+<linearGradient id="h" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd27a"/><stop offset="1" stop-color="#ff5a1f"/></linearGradient>
+</defs>
+<rect width="1600" height="1000" fill="url(#f)"/>
+<g opacity=".16" stroke="#ffb020"><path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/></g>
+<path d="M360 640 H1240 C1240 700 1180 720 1100 730 L1080 860 H1180 V900 H420 V860 H520 L500 730 C420 720 360 700 360 640Z" fill="url(#m)"/>
+<path d="M360 640 H1240 L1250 610 H340Z" fill="#9fb4c9"/>
+<path d="M1240 640 C1330 640 1400 610 1450 570 C1420 640 1350 690 1240 690Z" fill="#6f8399"/>
+<rect x="580" y="590" width="440" height="40" rx="8" fill="url(#h)"/>
+<path d="M580 590 L600 570 H1000 L1020 590Z" fill="#ffd27a" opacity=".9"/>
+<g fill="#ffd27a"><rect x="300" y="300" width="14" height="14"/><rect x="340" y="250" width="10" height="10" fill="#ff5a1f"/><rect x="1180" y="330" width="14" height="14" fill="#3aa0ff"/><rect x="1230" y="270" width="10" height="10"/><rect x="800" y="200" width="16" height="16" fill="#ff5a1f"/><rect x="900" y="260" width="10" height="10"/><rect x="700" y="300" width="12" height="12" fill="#3aa0ff"/><rect x="1000" y="180" width="12" height="12"/><rect x="560" y="230" width="9" height="9"/><rect x="1330" y="430" width="11" height="11" fill="#ff5a1f"/><rect x="230" y="440" width="11" height="11"/></g>
+<g stroke="#3a2d24" stroke-width="22" stroke-linecap="round"><path d="M1380 200 L1030 560"/></g>
+<rect x="1330" y="150" width="140" height="90" rx="14" transform="rotate(40 1400 195)" fill="#4b5c70"/>
+<ellipse cx="800" cy="930" rx="560" ry="38" fill="#000" opacity=".35"/>
+</svg>
