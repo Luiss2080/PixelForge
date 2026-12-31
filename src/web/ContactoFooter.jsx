@@ -21,7 +21,7 @@ export default function ContactoFooter() {
     <ul className="grid gap-3.5">
       <Ficha icono={Phone}><a href="tel:+59170000000" className="font-extrabold hover:text-ambar">+591 70000000</a></Ficha>
       <Ficha icono={Mail}>
-        <span className="flex items-center gap-2 break-all">hola@pixelforge.ejemplo
+        <span className="flex items-center gap-2 whitespace-nowrap text-sm">hola@pixelforge.ejemplo
           <button type="button" onClick={copiar} aria-label="Copiar el correo" className="grid size-7 shrink-0 place-items-center rounded-md bg-hueso/10 hover:bg-brasa">{copiado ? <Check className="size-3.5" /> : <Copy className="size-3.5" />}</button></span>
         {copiado && <span role="status" className="text-xs font-bold text-ambar">Correo copiado</span>}
       </Ficha>
