@@ -48,3 +48,11 @@ export function formatearBs(valor) {
 export function formatearPeso(kb) {
   return kb >= 1024 ? `${(kb / 1024).toFixed(1).replace('.', ',')}\u00A0MB` : `${kb}\u00A0KB`;
 }
+
+/** ¿Estamos atendiendo? Lunes a sábado, de 8:00 a 19:00, hora de Bolivia. */
+export function atendiendoAhora(fecha = new Date()) {
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: ZONA, weekday: 'short', hour: '2-digit', hourCycle: 'h23' }).formatToParts(fecha);
+  const dia = f.find((p) => p.type === 'weekday').value;
+  const hora = Number(f.find((p) => p.type === 'hour').value);
+  return dia !== 'Sun' && hora >= 8 && hora < 19;
+}

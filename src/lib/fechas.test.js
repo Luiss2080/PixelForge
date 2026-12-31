@@ -18,3 +18,13 @@ describe('fechas de Bolivia', () => {
     expect(formatearPeso(2048)).toBe('2,0\u00A0MB');
   });
 });
+
+import { atendiendoAhora } from './fechas';
+describe('horario de atención', () => {
+  it('atiende de lunes a sábado de 8 a 19 en hora de Bolivia', () => {
+    expect(atendiendoAhora(new Date('2026-12-30T10:00:00-04:00'))).toBe(true);
+    expect(atendiendoAhora(new Date('2026-12-30T19:30:00-04:00'))).toBe(false);
+    expect(atendiendoAhora(new Date('2026-12-30T07:59:00-04:00'))).toBe(false);
+    expect(atendiendoAhora(new Date('2026-12-27T10:00:00-04:00'))).toBe(false); // domingo
+  });
+});
