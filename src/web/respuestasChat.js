@@ -1,4 +1,4 @@
-import { PREGUNTAS } from './Preguntas';
+import { PREGUNTAS } from '../datos/preguntas';
 
 export const SUGERENCIAS = ['¿Mis fotos se suben?', '¿Cuánto cuesta?', '¿Qué es una receta?', 'Hablar con una persona'];
 

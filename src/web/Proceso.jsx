@@ -1,5 +1,4 @@
 import { Upload, Hammer, Droplets } from 'lucide-react';
-import Titulo from './Titulo';
 
 const PASOS = [
   [Upload, 'Calienta', 'Arrastra tu foto al editor. Se abre al instante, sin registrarte ni subir nada.'],
