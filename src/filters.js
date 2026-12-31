@@ -130,3 +130,10 @@ export function nombreTemperatura(t) {
   if (t < 60) return 'Caliente';
   return 'Al rojo vivo';
 }
+
+const EQUIVALENTE_CSS = { gris: 'grayscale(1)', sepia: 'sepia(1)', negativo: 'invert(1)', binario: 'grayscale(1) contrast(20)' };
+
+/** Ajustes + filtro de un clic como una sola cadena CSS (para vistas previas sin canvas). */
+export function cssFiltroCompleto(a = {}, filtro = 'ninguno') {
+  return `${cssFilter(a)} ${EQUIVALENTE_CSS[filtro] ?? ''}`.trim();
+}

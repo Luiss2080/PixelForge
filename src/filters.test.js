@@ -123,3 +123,11 @@ describe('motor de recetas', () => {
     expect(temperaturaForja({ brillo: 400, contraste: 400 }, 'gris')).toBe(100);
   });
 });
+
+import { cssFiltroCompleto } from './filters';
+describe('vista previa CSS', () => {
+  it('suma el filtro de un clic a los ajustes', () => {
+    expect(cssFiltroCompleto({}, 'sepia')).toMatch(/sepia\(1\)$/);
+    expect(cssFiltroCompleto({}, 'ninguno')).toMatch(/blur\(0px\)$/);
+  });
+});
