@@ -18,7 +18,7 @@ import { HISTORIAL } from '../datos/historial';
 const MUESTRA = { src: '/muestras/atardecer.svg', nombre: 'atardecer-en-la-llanura' };
 const icono = 'grid size-10 place-items-center rounded-full border border-hueso/20 text-hueso transition hover:bg-hueso/10 disabled:opacity-35';
 
-export default function Editor({ ruta, ir }) {
+export default function Editor({ ruta }) {
   const editor = useEditor();
   const { estado, deshacer, rehacer, aplicar } = editor;
   const canvasRef = useRef(null);
