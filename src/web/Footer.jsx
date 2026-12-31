@@ -23,16 +23,16 @@ export default function Footer({ ruta, ir }) {
   const EMPRESA = [[LogIn, 'Mi espacio', va('/panel')], [Hammer, 'Abrir el editor', va('/editor')], [CircleHelp, 'Contacto', salto('cierre')]];
 
   return (
-    <footer className="relative overflow-hidden bg-ceniza text-hueso">
+    <footer className="relative overflow-hidden bg-ceniza pb-20 text-hueso sm:pb-0">
       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brasa to-transparent" aria-hidden="true" />
       <div className="trama-pixeles absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <BandaCierre />
-        <div className="grid gap-10 border-t border-hueso/15 py-12 text-center lg:grid-cols-[1fr_1.7fr_1fr_1.1fr] lg:gap-0 lg:text-left">
+        <div className="grid gap-10 border-t border-hueso/15 py-12 text-center lg:grid-cols-[1.15fr_1.4fr_0.9fr_1.3fr] lg:gap-0 lg:text-left">
           <div className="grid content-center justify-items-center gap-4 lg:pr-8">
             <Logo />
             <p className="max-w-xs text-center text-hueso/75">Editor de imágenes en el navegador. Forja tus fotos sin subirlas a ningún servidor.</p>
-            <Redes tamano="lg" />
+            <Redes tamano="md" />
           </div>
           <div className="lg:border-l lg:border-brasa/40 lg:px-8"><Titulo>Producto</Titulo>
             <ul className="grid gap-1 sm:grid-cols-2">{PRODUCTO.map(([i, t, f]) => <li key={t}><Ficha icono={i} onClick={f}>{t}</Ficha></li>)}</ul></div>
