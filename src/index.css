@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", "Inter Variable", system-ui, sans-serif;
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+
+  --color-carbon: #16110d;
+  --color-ceniza: #241b15;
+  --color-hierro: #3a2d24;
+  --color-brasa: #ff5a1f;
+  --color-ascua: #e24a12;
+  --color-ambar: #ffb020;
+  --color-acero: #3aa0ff;
+  --color-acero-osc: #1d6fc4;
+  --color-hueso: #fff6ea;
+  --color-cal: #f4e6d2;
+  --color-tiza: #b9a898;
+
+  --animate-chispa: chispa 4s linear infinite;
+  --animate-cinta: cinta 38s linear infinite;
+  --animate-latir: latir 2.6s ease-in-out infinite;
+  --animate-subir: subir 0.6s ease-out both;
+  --animate-flotar: flotar 5s ease-in-out infinite;
+
+  @keyframes chispa {
+    0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+    12% { opacity: 1; }
+    100% { transform: translate3d(var(--dx, 20px), -260px, 0) scale(0.2); opacity: 0; }
+  }
+  @keyframes cinta { to { transform: translateX(-50%); } }
+  @keyframes latir { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-carbon font-sans text-hueso antialiased; }
+  h1, h2, h3, h4 { @apply font-display; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-ambar; }
+}
+
+/* Trama de píxeles: la metáfora de la marca (celdas de metal al rojo). */
+@utility trama-pixeles {
+  background-image:
+    linear-gradient(to right, rgb(255 176 32 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 176 32 / 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+@utility trama-clara {
+  background-image:
+    linear-gradient(to right, rgb(226 74 18 / 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(226 74 18 / 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+@utility texto-brasa {
+  background-image: linear-gradient(100deg, #ffb020, #ff5a1f 60%, #e24a12);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility fondo-brasa { background-image: linear-gradient(135deg, #ffb020, #ff5a1f 55%, #e24a12); }
+@utility vidrio { background: rgb(255 246 234 / 0.06); border: 1px solid rgb(255 246 234 / 0.12); backdrop-filter: blur(10px); }
+@utility sin-barra { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
