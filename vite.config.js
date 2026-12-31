@@ -8,6 +8,7 @@ export default defineConfig({
   preview: { port: 50401, strictPort: true },
   test: {
     environment: 'jsdom',
+    exclude: ['e2e/**', 'node_modules/**'],
     globals: true,
     setupFiles: './src/setupTests.js',
     coverage: {
