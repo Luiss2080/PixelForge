@@ -22,7 +22,7 @@ export default function Mascota() {
   const [mensajes, setMensajes] = useState([{ de: 'bot', t: '¡Hola! Soy Chispa. ¿En qué te ayudo con PixelForge?' }]);
   const fin = useRef(null);
 
-  useEffect(() => { fin.current?.scrollIntoView({ block: 'end' }); }, [mensajes, abierto]);
+  useEffect(() => { fin.current?.scrollIntoView?.({ block: 'end' }); }, [mensajes, abierto]);
 
   const enviar = (t) => {
     const limpio = t.trim();
