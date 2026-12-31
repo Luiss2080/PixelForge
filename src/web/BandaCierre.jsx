@@ -22,7 +22,7 @@ export default function BandaCierre() {
         <h2 className="text-4xl font-extrabold leading-tight sm:text-5xl">Cuéntanos tu foto.<br /><span className="texto-brasa">Armamos la receta.</span></h2>
         <p className="mt-3 text-hueso/75">Completa la frase y seguimos la charla por WhatsApp.</p>
       </div>
-      <form className="relative pt-9" onSubmit={(e) => { e.preventDefault(); window.open(whatsappUrl(mensaje), '_blank', 'noopener'); }}>
+      <form className="relative pt-16" onSubmit={(e) => { e.preventDefault(); window.open(whatsappUrl(mensaje), '_blank', 'noopener'); }}>
         <span className="absolute left-6 top-0 grid size-[4.5rem] place-items-center rounded-full bg-carbon ring-2 ring-brasa" aria-hidden="true"><CaraChispa className="size-12 animate-flotar" /></span>
         <div className="flex flex-col gap-2 rounded-3xl border border-brasa/50 bg-hueso/5 p-2 shadow-[0_0_30px_rgb(255_90_31/0.18)] sm:flex-row sm:items-center sm:rounded-full">
           <label className="flex min-w-0 flex-1 items-center gap-2 px-4 py-2">
