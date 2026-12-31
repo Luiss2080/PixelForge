@@ -13,7 +13,7 @@ function alTeclear(e) {
   }
 }
 
-function useCapa(onClose) {
+export function useCapa(onClose) {
   const ref = useRef(onClose);
   ref.current = onClose;
   useEffect(() => {
