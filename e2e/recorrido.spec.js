@@ -15,7 +15,7 @@ test('landing → login rápido → panel → crear receta → borrar con confir
 
   await page.getByRole('link', { name: /^Recetas/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Recetas de');
-  await page.getByRole('button', { name: 'Nuevo receta' }).click();
+  await page.getByRole('button', { name: 'Nueva receta' }).click();
   const modal = page.getByRole('dialog');
   await modal.getByLabel(/^Nombre de la receta/).fill('Luz de mediodía');
   await modal.getByRole('button', { name: 'Crear receta' }).click();
