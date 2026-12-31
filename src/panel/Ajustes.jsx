@@ -26,7 +26,7 @@ export default function Ajustes() {
   };
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <EncabezadoModulo miga={['Cuenta', 'Ajustes']} icono={Settings} titulo="Ajustes de" resaltado="tu espacio" subtitulo="Tu perfil, tus preferencias de exportación y los datos guardados en este navegador." />
       <section className="overflow-hidden rounded-3xl border border-carbon/10 bg-white shadow-sm">
         <div role="tablist" className="flex flex-wrap justify-center gap-2 border-b border-carbon/10 bg-carbon/[0.03] p-3">

@@ -44,7 +44,7 @@ export default function ModuloLista({ config }) {
   const accion = { onVer: (item) => setModal({ tipo: 'ver', item }), onEditar: (item) => setModal({ tipo: 'form', item }), onBorrar: (item) => setModal({ tipo: 'borrar', item }), permisos };
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <EncabezadoModulo miga={config.miga} icono={config.icono} titulo={config.titulo} resaltado={config.resaltado} subtitulo={config.subtitulo}
         acciones={<>{config.accionesExtra}{config.puedeCrear !== false && <Boton icono={Plus} disabled={!permisos.puedeEditar} title={permisos.puedeEditar ? undefined : 'Tu rol solo puede mirar'} onClick={() => setModal({ tipo: 'form' })}>Nuevo {config.singular}</Boton>}</>} />
 

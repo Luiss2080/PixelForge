@@ -30,7 +30,7 @@ export default function Resumen() {
   const ultimos = [...proyectos].sort(porFechaDesc('actualizado')).slice(0, 4);
 
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <EncabezadoModulo miga={['Taller', 'Resumen']} icono={Hammer} titulo={`Hola, ${sesion.corto.split(' ')[0]}.`} resaltado="Tu forja está lista" subtitulo="Un vistazo a tus proyectos, recetas y movimientos recientes."
         acciones={<Boton icono={Hammer} href="#/editor">Abrir el editor</Boton>} />
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -42,7 +42,7 @@ export default function Resumen() {
           </li>
         ))}
       </ul>
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
           <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold"><History className="size-5 text-brasa" aria-hidden="true" />Actividad por tipo</h2>
           <ul className="mt-4 grid gap-3">
