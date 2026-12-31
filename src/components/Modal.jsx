@@ -14,11 +14,11 @@ const TONOS = {
 export default function Modal({ titulo, subtitulo, icono: Icono, tono = 'brasa', lateral, children, pie, onClose, ancho = 'max-w-4xl' }) {
   useCapa(onClose);
   const cierre = useRef(null);
-  useEffect(() => { cierre.current?.focus(); }, []);
+  useEffect(() => { cierre.current?.focus({ preventScroll: true }); }, []);
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] grid place-items-center overflow-y-auto bg-carbon/80 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <section role="dialog" aria-modal="true" aria-label={titulo} className={`relative grid w-full ${ancho} animate-subir overflow-hidden rounded-3xl bg-hueso text-carbon shadow-2xl shadow-black/50 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
+    <div className="fixed inset-0 z-[80] flex overflow-y-auto bg-carbon/80 p-3 backdrop-blur-sm sm:p-6" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <section role="dialog" aria-modal="true" aria-label={titulo} className={`relative m-auto grid w-full ${ancho} animate-subir overflow-hidden rounded-3xl bg-hueso text-carbon shadow-2xl shadow-black/50 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
         <aside className={`relative flex flex-col items-center justify-center gap-4 overflow-hidden bg-gradient-to-br p-7 text-center ${TONOS[tono]}`}>
           <div className="trama-pixeles absolute inset-0 opacity-60" aria-hidden="true" />
           <span className="relative grid size-16 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30">{Icono && <Icono className="size-8" aria-hidden="true" />}</span>
