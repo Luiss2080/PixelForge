@@ -6,7 +6,7 @@ test('landing → login rápido → panel → crear receta → borrar con confir
 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Forja cada foto');
-  await page.getByRole('link', { name: 'Entrar' }).first().click();
+  await page.getByRole('link', { name: 'Iniciar sesión' }).click();
 
   await expect(page).toHaveURL(/#\/login/);
   await page.getByRole('button', { name: 'Administradora' }).click();
