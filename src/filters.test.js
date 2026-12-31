@@ -99,3 +99,27 @@ describe('applyFilterToImageData', () => {
     expect(result).toBe(imageData);
   });
 });
+
+import { cssFilter, aplicarFiltro, temperaturaForja, nombreTemperatura, AJUSTES_BASE } from './filters';
+
+describe('motor de recetas', () => {
+  it('arma la cadena de filtro CSS', () => {
+    expect(cssFilter({ brillo: 110, tono: 12 })).toBe('brightness(110%) contrast(100%) saturate(100%) hue-rotate(12deg) blur(0px)');
+  });
+  it('aplica un filtro de un clic por identificador', () => {
+    const d = { data: new Uint8ClampedArray([10, 20, 30, 255]) };
+    aplicarFiltro(d, 'negativo');
+    expect(Array.from(d.data)).toEqual([245, 235, 225, 255]);
+  });
+  it('ignora «ninguno»', () => {
+    const d = { data: new Uint8ClampedArray([10, 20, 30, 255]) };
+    aplicarFiltro(d, 'ninguno');
+    expect(Array.from(d.data)).toEqual([10, 20, 30, 255]);
+  });
+  it('mide la temperatura de forja', () => {
+    expect(temperaturaForja(AJUSTES_BASE)).toBe(0);
+    expect(nombreTemperatura(0)).toBe('Fría');
+    expect(temperaturaForja({ contraste: 150, saturacion: 135 }, 'gris')).toBeGreaterThan(60);
+    expect(temperaturaForja({ brillo: 400, contraste: 400 }, 'gris')).toBe(100);
+  });
+});
