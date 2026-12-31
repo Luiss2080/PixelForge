@@ -18,11 +18,11 @@ export function Marca({ className = 'size-9' }) {
   );
 }
 
-export default function Logo({ claro = false, className = '' }) {
+export default function Logo({ claro = false, sobreBrasa = false, className = '' }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight ${claro ? 'text-carbon' : 'text-hueso'} ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 font-display text-xl font-extrabold tracking-tight ${claro || sobreBrasa ? 'text-carbon' : 'text-hueso'} ${className}`}>
       <Marca />
-      <span>Pixel<span className="texto-brasa">Forge</span></span>
+      <span>Pixel<span className={sobreBrasa ? 'text-white' : 'texto-brasa'}>Forge</span></span>
     </span>
   );
 }

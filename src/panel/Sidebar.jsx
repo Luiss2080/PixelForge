@@ -14,7 +14,7 @@ export default function Sidebar({ camino, conteos, sesion, onSalir, plegado, onP
       <aside aria-label="Menú del panel" className={`fixed inset-y-0 left-0 z-50 flex flex-col gap-3 overflow-y-auto bg-ceniza p-3 text-hueso transition-all duration-300 lg:sticky lg:top-0 lg:h-screen ${movilAbierto ? 'w-72 translate-x-0' : '-translate-x-full lg:translate-x-0'} ${compacto ? 'lg:w-[4.75rem]' : 'lg:w-72'}`}>
         <div className="relative flex items-center justify-between gap-2 overflow-hidden rounded-2xl bg-gradient-to-br from-brasa to-ascua p-3">
           <div className="trama-clara absolute inset-0 opacity-50" aria-hidden="true" />
-          <a href="#/" className="relative" aria-label="Ir a la web">{compacto ? <Marca /> : <Logo />}</a>
+          <a href="#/" className="relative" aria-label="Ir a la web">{compacto ? <Marca /> : <Logo sobreBrasa />}</a>
           <button type="button" onClick={movilAbierto ? onCerrarMovil : onPlegar} aria-label={movilAbierto ? 'Cerrar menú' : plegado ? 'Expandir menú' : 'Plegar menú'} className="relative hidden size-9 place-items-center rounded-full bg-carbon/30 hover:bg-carbon/50 lg:grid">
             {plegado ? <PanelLeftOpen className="size-5" /> : <PanelLeftClose className="size-5" />}
           </button>
