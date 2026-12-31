@@ -4,7 +4,7 @@ import { whatsappUrl } from '../lib/redes';
 
 export default function CierreWhatsApp() {
   return (
-    <section className="relative isolate overflow-hidden bg-gradient-to-br from-ascua via-brasa to-ambar py-20 text-center text-carbon">
+    <section id="cierre" className="relative isolate scroll-mt-24 overflow-hidden bg-gradient-to-br from-ascua via-brasa to-ambar py-20 text-center text-carbon">
       <div className="trama-clara absolute inset-0 -z-10 opacity-70" aria-hidden="true" />
       <Chispas cantidad={16} className="-z-10" />
       <div className="mx-auto max-w-3xl px-4">
