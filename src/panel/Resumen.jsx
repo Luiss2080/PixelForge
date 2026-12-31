@@ -43,7 +43,7 @@ export default function Resumen() {
         ))}
       </ul>
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-        <section className="rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
+        <section className="min-w-0 rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
           <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold"><History className="size-5 text-brasa" aria-hidden="true" />Actividad por tipo</h2>
           <ul className="mt-4 grid gap-3">
             {TIPOS_HISTORIAL.map((t) => {
@@ -57,13 +57,13 @@ export default function Resumen() {
               );
             })}
           </ul>
-          <ul className="mt-5 grid gap-2 border-t border-carbon/10 pt-4">
+          <ul className="mt-5 grid grid-cols-1 gap-2 border-t border-carbon/10 pt-4">
             {recientes.map((h) => <li key={h.id} className="flex flex-wrap items-center justify-between gap-x-3 text-sm"><span className="font-bold">{h.proyecto}</span><span className="text-carbon/70">{h.usuario} · {hace(h.fecha)}</span></li>)}
           </ul>
         </section>
-        <section className="rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
+        <section className="min-w-0 rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
           <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold"><FolderOpen className="size-5 text-brasa" aria-hidden="true" />Últimos proyectos</h2>
-          <ul className="mt-4 grid gap-2">
+          <ul className="mt-4 grid grid-cols-1 gap-2">
             {ultimos.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-carbon/5 px-4 py-3 text-sm">
                 <span className="min-w-0"><span className="block truncate font-bold">{p.nombre}</span><span className="text-carbon/70">{p.cliente}</span></span>
