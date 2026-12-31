@@ -62,3 +62,6 @@ export function agregarHistorial(semilla, entrada) {
 
 /** Solo para pruebas. */
 export function _vaciarCache() { cache.clear(); oyentes.clear(); }
+
+/** Lectura puntual (sin hook) de un valor persistente. */
+export function leerValor(clave, semilla) { return leer(clave, semilla); }
