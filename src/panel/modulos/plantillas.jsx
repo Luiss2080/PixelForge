@@ -11,7 +11,7 @@ const ETIQ = { activa: 'Activa', borrador: 'Borrador' };
 const num = (id, etiqueta, min, max) => ({ id, etiqueta, tipo: 'number', min, requerido: true, max });
 
 export const plantillasConfig = {
-  id: 'plantillas', clave: 'plantillas', semilla: PLANTILLAS, singular: 'receta', plural: 'recetas', icono: Layers,
+  id: 'plantillas', clave: 'plantillas', semilla: PLANTILLAS, singular: 'receta', articulo: 'a', plural: 'recetas', icono: Layers,
   miga: ['Biblioteca', 'Recetas'], titulo: 'Recetas de', resaltado: 'forja', subtitulo: 'Conjuntos de ajustes que se aplican a cualquier foto con un clic.',
   ayudaNuevo: 'Define ajustes reutilizables', tipoHistorial: 'plantilla',
   avisoBorrar: 'Los proyectos que ya la usaron conservan su resultado.',

@@ -33,7 +33,7 @@ export function ModalFormulario({ config, item, onGuardar, onClose }) {
   const lateral = config.lateralFormulario?.(valores);
 
   return (
-    <Modal titulo={editando ? `Editar ${config.singular}` : `Nuevo ${config.singular}`} subtitulo={editando ? valores.nombre : config.ayudaNuevo} icono={editando ? Pencil : Plus} tono={editando ? 'acero' : 'brasa'}
+    <Modal titulo={editando ? `Editar ${config.singular}` : `Nuev${config.articulo ?? 'o'} ${config.singular}`} subtitulo={editando ? valores.nombre : config.ayudaNuevo} icono={editando ? Pencil : Plus} tono={editando ? 'acero' : 'brasa'}
       lateral={lateral && <ul className="grid gap-1.5 rounded-2xl bg-black/20 p-4 text-sm">{lateral.map(([k, v]) => <li key={k} className="flex justify-between gap-3"><span>{k}</span><strong className="text-right">{v}</strong></li>)}</ul>}
       onClose={onClose}>
       <form onSubmit={enviar} noValidate className="grid gap-4">

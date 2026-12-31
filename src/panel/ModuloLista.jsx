@@ -46,7 +46,7 @@ export default function ModuloLista({ config }) {
   return (
     <div className="grid grid-cols-1 gap-5">
       <EncabezadoModulo miga={config.miga} icono={config.icono} titulo={config.titulo} resaltado={config.resaltado} subtitulo={config.subtitulo}
-        acciones={<>{config.accionesExtra}{config.puedeCrear !== false && <Boton icono={Plus} disabled={!permisos.puedeEditar} title={permisos.puedeEditar ? undefined : 'Tu rol solo puede mirar'} onClick={() => setModal({ tipo: 'form' })}>Nuevo {config.singular}</Boton>}</>} />
+        acciones={<>{config.accionesExtra}{config.puedeCrear !== false && <Boton icono={Plus} disabled={!permisos.puedeEditar} title={permisos.puedeEditar ? undefined : 'Tu rol solo puede mirar'} onClick={() => setModal({ tipo: 'form' })}>Nuev{config.articulo ?? 'o'} {config.singular}</Boton>}</>} />
 
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {config.cifras(items).map((c) => (
