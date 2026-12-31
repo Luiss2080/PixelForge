@@ -10,7 +10,7 @@ export default function Termometro({ valor, tono = 'claro' }) {
         <span className="inline-flex items-center gap-1.5"><Flame className="size-4 text-brasa" aria-hidden="true" />Temperatura de forja</span>
         <span className="tabular-nums">{valor}° · {nombreTemperatura(valor)}</span>
       </div>
-      <div className="h-3 overflow-hidden rounded-full bg-carbon/15">
+      <div className={`h-3 overflow-hidden rounded-full ${tono === 'claro' ? 'bg-carbon/15' : 'bg-hueso/25'}`}>
         <div className="h-full rounded-full bg-gradient-to-r from-acero via-ambar to-ascua transition-[width] duration-500" style={{ width: `${valor}%` }} />
       </div>
     </div>
