@@ -14,7 +14,7 @@ export default function Recetas() {
           {activas.map((p, i) => (
             <li key={p.id} className="group overflow-hidden rounded-3xl border border-carbon/10 bg-white text-center shadow-lg transition duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-brasa/20">
               <div className="relative aspect-[16/9] overflow-hidden bg-carbon">
-                <img src={i % 2 ? '/muestras/taller.svg' : '/muestras/atardecer.svg'} alt={`Vista previa de la receta ${p.nombre}`} loading="lazy" className="size-full object-cover transition duration-500 group-hover:scale-110" style={{ filter: cssFiltroCompleto(p, p.filtro) }} />
+                <img src={i % 2 ? '/muestras/taller.svg' : '/muestras/atardecer.svg'} alt={`Vista previa de la receta ${p.nombre}`} className="size-full object-cover transition duration-500 group-hover:scale-110" style={{ filter: cssFiltroCompleto(p, p.filtro) }} />
                 <span className="absolute left-3 top-3 rounded-full bg-carbon/85 px-3 py-1 text-xs font-bold text-hueso">{p.categoria}</span>
               </div>
               <div className="grid gap-2 p-6">
