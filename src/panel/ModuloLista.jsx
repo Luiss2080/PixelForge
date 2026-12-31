@@ -52,7 +52,7 @@ export default function ModuloLista({ config }) {
         {config.cifras(items).map((c) => (
           <li key={c.etiqueta} className="rounded-2xl border-b-4 bg-white p-4 text-center shadow-sm" style={{ borderColor: c.color }}>
             <span className="mx-auto grid size-11 place-items-center rounded-xl text-white" style={{ background: c.color }}><c.icono className="size-5" aria-hidden="true" /></span>
-            <p className="mt-2 whitespace-nowrap font-display text-3xl font-extrabold tabular-nums">{c.valor}</p>
+            <p className={`mt-2 break-words font-display font-extrabold leading-tight tabular-nums ${String(c.valor).length > 9 ? 'text-xl' : 'whitespace-nowrap text-3xl'}`}>{c.valor}</p>
             <p className="text-sm font-semibold text-carbon/70">{c.etiqueta}</p>
           </li>
         ))}
