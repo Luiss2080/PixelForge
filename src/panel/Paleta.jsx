@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Search, CornerDownLeft } from 'lucide-react';
-import { useCapa } from '../components/Modal';
+import { useCapa } from '../lib/capas';
 import { TODOS_LOS_MODULOS } from './navegacion';
 
 /** Buscador de módulos (Ctrl K). Escape lo cierra sin afectar a otros modales. */
