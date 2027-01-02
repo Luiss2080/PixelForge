@@ -85,7 +85,8 @@ export default function Editor({ ruta }) {
     <div className="flex h-screen flex-col bg-carbon text-hueso"
       onDragOver={(e) => { e.preventDefault(); setArrastrando(true); }} onDragLeave={() => setArrastrando(false)}
       onDrop={(e) => { e.preventDefault(); setArrastrando(false); abrir(e.dataTransfer.files[0]); }}>
-      <header className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-brasa bg-ceniza px-3 py-2">
+      <header className="relative flex flex-wrap items-center justify-between gap-2 bg-ceniza px-3 py-2.5">
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 grid h-1 grid-cols-3"><i className="bg-ambar" /><i className="bg-brasa" /><i className="bg-acero" /></span>
         <a href="#/" aria-label="PixelForge, inicio"><Logo /></a>
         <div className="flex flex-wrap items-center justify-center gap-1.5">
           <button type="button" className={icono} onClick={deshacer} disabled={!editor.puedeDeshacer} aria-label="Deshacer"><Undo2 className="size-5" /></button>
