@@ -26,7 +26,7 @@ export default function Footer({ ruta, ir }) {
 
   return (
     <footer className="relative overflow-hidden bg-ceniza pb-20 text-hueso sm:pb-0">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-brasa to-transparent" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-1 overflow-hidden bg-brasa/30" aria-hidden="true"><span className="block h-full w-1/3 animate-luz bg-gradient-to-r from-transparent via-ambar to-transparent motion-reduce:hidden" /></div>
       <div className="trama-pixeles absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <BandaCierre />
@@ -44,7 +44,7 @@ export default function Footer({ ruta, ir }) {
           <div className="lg:border-l lg:border-brasa/40 lg:pl-8"><Titulo>Hablemos</Titulo><ContactoFooter /></div>
         </Aparece>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-hueso/15 py-5 text-sm text-tiza sm:flex-row">
-          <p>© 2026 PixelForge. Datos, precios y perfiles de ejemplo.</p>
+          <p>© {new Date().getFullYear()} PixelForge. Datos, precios y perfiles de ejemplo.</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
             {[[ShieldCheck, 'Privacidad', '#/privacidad'], [FileText, 'Términos', '#/terminos'], [Cookie, 'Cookies', '#/cookies']].map(([I, t, h]) => <a key={t} href={h} className="inline-flex items-center gap-1.5 hover:text-ambar"><I className="size-4" aria-hidden="true" />{t}</a>)}
             <button type="button" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Volver arriba" className="grid size-11 place-items-center rounded-full fondo-brasa text-white shadow-lg transition hover:-translate-y-1"><ArrowUp className="size-5" /></button>
