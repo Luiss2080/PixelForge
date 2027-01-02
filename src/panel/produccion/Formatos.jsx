@@ -67,8 +67,8 @@ export default function Formatos({ generar = generarArchivos }) {
         <ZonaFotos dibujo="formatos" titulo={`Foto: ${foto.nombre}`} texto="Suelta otra foto para cambiarla." onArchivos={elegir} onMuestras={() => setFoto(MUESTRAS[foto.id === MUESTRAS[0].id ? 1 : 0])} />
         <section className="grid content-center gap-4 rounded-3xl bg-white p-5 text-center shadow-sm ring-1 ring-carbon/10">
           <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold"><Stamp className="size-5 text-brasa" aria-hidden="true" />Sello de marca</h2>
-          <div className="grid gap-3 sm:grid-cols-3">
-            <label className="grid gap-1 text-sm font-bold">Texto del sello<input className={campo} maxLength={40} value={sello.texto} onChange={(e) => fijarSello({ ...sello, texto: e.target.value })} placeholder="Nombre de tu marca" /></label>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="grid gap-1 text-sm font-bold sm:col-span-2">Texto del sello<input className={campo} maxLength={40} value={sello.texto} onChange={(e) => fijarSello({ ...sello, texto: e.target.value })} placeholder="Nombre de tu marca" /></label>
             <label className="grid gap-1 text-sm font-bold">Esquina<select className={campo} value={sello.esquina} onChange={(e) => fijarSello({ ...sello, esquina: e.target.value })}>{ESQUINAS.map((x) => <option key={x.id} value={x.id}>{x.etiqueta}</option>)}</select></label>
             <label className="grid gap-1 text-sm font-bold">Encuadre<select className={campo} value={foco} onChange={(e) => setFoco(e.target.value)}>{FOCOS.map((x) => <option key={x.id} value={x.id}>{x.etiqueta}</option>)}</select></label>
           </div>
