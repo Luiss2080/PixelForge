@@ -3,6 +3,7 @@ import Header from './Header';
 import Footer from './Footer';
 import Mascota from './Mascota';
 import Titulo from './Titulo';
+import Migas from './Migas';
 import Fondo from '../components/Fondo';
 import Dibujo from '../components/Dibujo';
 import Aparece from '../components/Aparece';
@@ -21,6 +22,7 @@ export default function PaginaLegal({ ruta, ir }) {
         <div className="absolute left-[5%] top-24 hidden xl:block"><Dibujo nombre="historial" className="w-52" /></div>
         <div className="absolute right-[5%] top-40 hidden xl:block"><Dibujo nombre="ajustes" className="w-52" /></div>
         <div className="relative mx-auto max-w-3xl px-4 sm:px-6">
+          <Migas actual={`${d.titulo} ${d.resaltado}`} />
           <Titulo etiqueta="Documento de ejemplo" titulo={d.titulo} resaltado={d.resaltado} descripcion="Última revisión: 31 de diciembre de 2026." />
           <ul className="mt-10 grid gap-4">
             {d.bloques.map(([t, texto]) => (
