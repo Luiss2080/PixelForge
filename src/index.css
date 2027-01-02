@@ -21,6 +21,12 @@
   --animate-latir: latir 2.6s ease-in-out infinite;
   --animate-subir: subir 0.6s ease-out both;
   --animate-flotar: flotar 5s ease-in-out infinite;
+  --animate-martillo: martillo 2.4s cubic-bezier(.5,0,.3,1) infinite;
+  --animate-destello: destello 2.4s ease-out infinite;
+  --animate-bambolear: bambolear 3.4s ease-in-out infinite;
+  --animate-girar: girar 14s linear infinite;
+  --animate-fluir: fluir 14s linear infinite;
+  --animate-trazo: trazo 1.2s ease-out both;
 
   @keyframes chispa {
     0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
@@ -31,6 +37,13 @@
   @keyframes latir { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
   @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  /* Golpe de martillo: sube despacio, cae de golpe y rebota. */
+  @keyframes martillo { 0%, 100% { transform: rotate(-34deg); } 38% { transform: rotate(-40deg); } 50% { transform: rotate(4deg); } 58% { transform: rotate(-8deg); } 66% { transform: rotate(0deg); } }
+  @keyframes destello { 0%, 48% { opacity: 0; transform: scale(.4); } 52% { opacity: 1; transform: scale(1); } 74%, 100% { opacity: 0; transform: scale(1.35); } }
+  @keyframes bambolear { 0%, 78%, 100% { transform: rotate(0); } 84% { transform: rotate(-11deg); } 90% { transform: rotate(8deg); } 95% { transform: rotate(-4deg); } }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @keyframes fluir { to { transform: translateX(-50%); } }
+  @keyframes trazo { from { stroke-dashoffset: var(--largo, 300); } }
 }
 
 @layer base {
@@ -61,6 +74,18 @@
 }
 @utility fondo-brasa { background-image: linear-gradient(135deg, #ffb020, #ff5a1f 55%, #e24a12); }
 @utility vidrio { background: rgb(255 246 234 / 0.06); border: 1px solid rgb(255 246 234 / 0.12); backdrop-filter: blur(10px); }
+/* Reflejo de metal pulido que cruza la tarjeta al pasar el ratón. */
+@utility barrido {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 38%, rgb(255 255 255 / 0.4) 50%, transparent 62%);
+    transform: translateX(-120%);
+    transition: transform 0.8s ease;
+  }
+  &:hover::after { transform: translateX(120%); }
+}
 @utility sin-barra { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
