@@ -2,6 +2,7 @@ import { RotateCw, RotateCcw, BookmarkPlus, RefreshCw } from 'lucide-react';
 import Control from '../components/Control';
 import Termometro from '../components/Termometro';
 import Boton from '../components/Boton';
+import Yunque from '../components/Yunque';
 import { FILTROS } from '../datos/plantillas';
 import { temperaturaForja } from '../filters';
 
@@ -20,7 +21,10 @@ export default function PanelAjustes({ editor, recetas, onGuardarReceta, onAplic
   const { estado, cambiar, confirmar, aplicar } = editor;
   return (
     <div className="grid gap-5 p-5">
-      <Termometro tono="oscuro" valor={temperaturaForja(estado.ajustes, estado.filtro)} />
+      <div className="grid justify-items-center gap-2 rounded-2xl bg-gradient-to-br from-hierro to-carbon p-3">
+        <Yunque className="w-32" />
+        <div className="w-full"><Termometro tono="oscuro" valor={temperaturaForja(estado.ajustes, estado.filtro)} /></div>
+      </div>
       <Bloque titulo="Recetas de forja">
         <div className="flex flex-wrap justify-center gap-2">
           {recetas.filter((p) => p.estado === 'activa').map((p) => <button key={p.id} type="button" className={chip(false)} onClick={() => onAplicarReceta(p)}>{p.nombre}</button>)}
