@@ -1,99 +1,84 @@
-import { useEffect, useState } from 'react';
-import { Menu, X, Hammer, User, Phone, Clock, ChevronDown, ArrowRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Menu, Hammer, ChevronDown, ArrowRight, Search } from 'lucide-react';
 import Logo from '../components/Logo';
-import Redes from '../components/Redes';
-import MenuGrupo from './MenuGrupo';
+import BarraAviso from './header/BarraAviso';
+import MegaPanel from './header/MegaPanel';
+import MenuCuenta from './header/MenuCuenta';
+import Buscador from './header/Buscador';
+import Cajon from './header/Cajon';
 import { irASeccion } from '../lib/router';
 import { useSesion } from '../lib/auth';
 import { MENU_GRUPOS, MENU_ENLACES } from '../datos/menuWeb';
-import { useCapa } from '../lib/capas';
-
-const ENLACE_MOVIL = 'flex min-h-12 w-full items-center gap-3 rounded-xl px-3 text-left font-semibold hover:bg-hueso/10';
 
 export default function Header({ ruta, ir }) {
-  const [abierto, setAbierto] = useState(false);
-  const [grupo, setGrupo] = useState(null);
-  const [plegado, setPlegado] = useState(null);
+  const [movil, setMovil] = useState(false);
+  const [buscar, setBuscar] = useState(false);
+  const [menu, setMenu] = useState(null);
+  const [flecha, setFlecha] = useState(0);
   const [fijo, setFijo] = useState(false);
+  const barra = useRef(null);
+  const espera = useRef(null);
   const { sesion } = useSesion();
-  const destino = sesion ? '#/panel' : '#/login';
 
   useEffect(() => {
-    const alDesplazar = () => setFijo(window.scrollY > 40);
+    const alDesplazar = () => setFijo(window.scrollY > 60);
     alDesplazar();
     window.addEventListener('scroll', alDesplazar, { passive: true });
-    return () => window.removeEventListener('scroll', alDesplazar);
+    return () => { window.removeEventListener('scroll', alDesplazar); clearTimeout(espera.current); };
   }, []);
-  useEffect(() => { document.body.style.overflow = abierto ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [abierto]);
+  useEffect(() => {
+    const teclas = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); setBuscar(true); }
+      if (e.key === 'Escape') setMenu(null);
+    };
+    window.addEventListener('keydown', teclas);
+    return () => window.removeEventListener('keydown', teclas);
+  }, []);
 
+  const abrir = (id, boton) => {
+    clearTimeout(espera.current);
+    const b = boton.getBoundingClientRect();
+    const h = barra.current.getBoundingClientRect();
+    setFlecha(Math.round(b.left + b.width / 2 - (h.left + h.width / 2)));
+    setMenu(id);
+  };
+  const cerrarLuego = () => { clearTimeout(espera.current); espera.current = setTimeout(() => setMenu(null), 160); };
   const elegir = (it) => {
-    setGrupo(null); setAbierto(false);
+    setMenu(null); setMovil(false); setBuscar(false);
     if (it.href) ir(it.href.replace('#', '')); else irASeccion(it.seccion, ruta, ir);
   };
+  const grupo = MENU_GRUPOS.find((g) => g.id === menu);
 
   return (
     <header className="sticky top-0 z-50">
-      <div className="hidden bg-ceniza text-xs text-tiza lg:block">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-1.5">
-          <p className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5"><Phone className="size-3.5 text-ambar" aria-hidden="true" />+591 70000000 (de ejemplo)</span>
-            <span className="inline-flex items-center gap-1.5"><Clock className="size-3.5 text-ambar" aria-hidden="true" />Lun a sáb, 8:00 a 19:00 · Santa Cruz de la Sierra</span>
-          </p>
-          <Redes tamano="sm" />
-        </div>
-      </div>
-      <nav aria-label="Principal" className={`border-b transition duration-300 ${fijo ? 'border-hueso/10 bg-carbon/95 shadow-lg shadow-black/40 backdrop-blur' : 'border-transparent bg-carbon'}`}>
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <a href="#/" aria-label="PixelForge, inicio" className="rounded-lg"><Logo /></a>
-          <div className="hidden items-center gap-0.5 lg:flex">
+      <BarraAviso oculta={fijo} />
+      <nav ref={barra} aria-label="Principal" className={`relative border-b transition duration-300 ${fijo ? 'border-hueso/10 bg-carbon/95 shadow-lg shadow-black/40' : 'border-transparent bg-carbon'}`}>
+        <div className={`mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 transition-all duration-300 sm:px-6 ${fijo ? 'h-14' : 'h-[4.5rem]'}`}>
+          <a href="#/" aria-label="PixelForge, inicio" className="rounded-lg transition hover:scale-[1.03]"><Logo /></a>
+          <div className="hidden h-full items-center lg:flex">
             {MENU_GRUPOS.map((g) => (
-              <MenuGrupo key={g.id} grupo={g} abierto={grupo === g.id} onAlternar={(v) => setGrupo(v ? g.id : null)} onCerrar={() => setGrupo(null)} onElegir={elegir} />
+              <button key={g.id} type="button" aria-expanded={menu === g.id} aria-controls={`menu-${g.id}`} onMouseEnter={(e) => abrir(g.id, e.currentTarget)} onMouseLeave={cerrarLuego}
+                onClick={(e) => (menu === g.id ? setMenu(null) : abrir(g.id, e.currentTarget))} className={`relative flex min-h-11 items-center gap-1 px-3 text-sm font-bold transition ${menu === g.id ? 'text-ambar' : 'text-hueso/85 hover:text-ambar'}`}>
+                {g.etiqueta}<ChevronDown className={`size-4 transition ${menu === g.id ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <span aria-hidden="true" className={`absolute inset-x-3 bottom-1 h-0.5 origin-left rounded-full bg-brasa transition-transform duration-300 ${menu === g.id ? 'scale-x-100' : 'scale-x-0'}`} />
+              </button>
             ))}
-            {MENU_ENLACES.map((e) => (
-              <button key={e.etiqueta} type="button" onClick={() => elegir(e)} className="min-h-11 rounded-full px-3.5 text-sm font-bold text-hueso/85 transition hover:text-ambar">{e.etiqueta}</button>
-            ))}
+            {MENU_ENLACES.map((e) => <button key={e.etiqueta} type="button" onClick={() => elegir(e)} className="min-h-11 rounded-full px-3 text-sm font-bold text-hueso/85 transition hover:text-ambar">{e.etiqueta}</button>)}
           </div>
           <div className="flex items-center gap-2">
-            <a href={destino} aria-label={sesion ? 'Ir a Mi espacio' : 'Iniciar sesión'} title={sesion ? 'Mi espacio' : 'Entrar'} className="grid size-11 place-items-center rounded-full border border-hueso/20 bg-hueso/5 transition hover:border-ambar hover:text-ambar"><User className="size-5" aria-hidden="true" /></a>
-            <a href="#/editor" className="hidden min-h-11 items-center gap-2 rounded-full fondo-brasa px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-brasa/30 transition hover:-translate-y-0.5 hover:brightness-110 sm:inline-flex"><Hammer className="size-4" aria-hidden="true" />Abrir el editor<ArrowRight className="size-4" aria-hidden="true" /></a>
-            <button type="button" className="grid size-11 place-items-center rounded-full bg-hueso/10 lg:hidden" aria-expanded={abierto} aria-controls="cajon-menu" aria-label={abierto ? 'Cerrar menú' : 'Abrir menú'} onClick={() => setAbierto(!abierto)}>
-              {abierto ? <X className="size-5" /> : <Menu className="size-5" />}
+            <button type="button" onClick={() => setBuscar(true)} aria-label="Buscar (Ctrl K)" className="flex size-11 items-center justify-center gap-2 rounded-full border border-hueso/20 bg-hueso/5 text-sm text-tiza transition hover:border-ambar hover:text-ambar xl:w-auto xl:px-4">
+              <Search className="size-5" aria-hidden="true" /><kbd className="hidden rounded bg-hueso/10 px-1.5 text-xs font-bold xl:inline">Ctrl K</kbd>
             </button>
+            <MenuCuenta sesion={sesion} />
+            <a href="#/editor" className="barrido hidden min-h-11 items-center gap-2 rounded-full fondo-brasa px-5 text-sm font-extrabold uppercase tracking-wide text-white shadow-lg shadow-brasa/30 transition hover:-translate-y-0.5 sm:inline-flex"><Hammer className="size-4" aria-hidden="true" />Abrir el editor<ArrowRight className="size-4" aria-hidden="true" /></a>
+            <button type="button" className="grid size-11 place-items-center rounded-full bg-hueso/10 lg:hidden" aria-expanded={movil} aria-label="Abrir menú" onClick={() => setMovil(true)}><Menu className="size-5" /></button>
           </div>
         </div>
+        <span aria-hidden="true" className="absolute inset-x-0 bottom-0 grid h-0.5 grid-cols-3"><i className="bg-ambar" /><i className="bg-brasa" /><i className="bg-acero" /></span>
+        {grupo && <div className="hidden lg:block"><MegaPanel key={grupo.id} grupo={grupo} flecha={flecha} onElegir={elegir} onEntrar={() => clearTimeout(espera.current)} onSalir={cerrarLuego} /></div>}
       </nav>
-      {abierto && <Cajon onCerrar={() => setAbierto(false)} plegado={plegado} setPlegado={setPlegado} elegir={elegir} />}
+      {movil && <Cajon sesion={sesion} onCerrar={() => setMovil(false)} onElegir={elegir} onBuscar={() => { setMovil(false); setBuscar(true); }} />}
+      {buscar && <Buscador onElegir={elegir} onClose={() => setBuscar(false)} />}
     </header>
-  );
-}
-
-/** Cajón del menú en celular: grupos plegables, a pantalla completa bajo la barra. */
-function Cajon({ onCerrar, plegado, setPlegado, elegir }) {
-  useCapa(onCerrar);
-  return (
-    <div id="cajon-menu" className="fixed inset-x-0 bottom-0 top-16 z-40 animate-subir overflow-y-auto bg-carbon px-4 pb-8 pt-4 lg:hidden">
-      <ul className="grid gap-2">
-        {MENU_GRUPOS.map((g) => (
-          <li key={g.id} className="rounded-2xl bg-hueso/5">
-            <button type="button" aria-expanded={plegado === g.id} onClick={() => setPlegado(plegado === g.id ? null : g.id)} className="flex min-h-12 w-full items-center justify-between px-4 text-lg font-extrabold">
-              {g.etiqueta}<ChevronDown className={`size-5 transition ${plegado === g.id ? 'rotate-180 text-ambar' : ''}`} aria-hidden="true" />
-            </button>
-            {plegado === g.id && (
-              <ul className="grid gap-1 px-2 pb-2">
-                {g.items.map((it) => (
-                  <li key={it.titulo}><button type="button" onClick={() => elegir(it)} className={ENLACE_MOVIL}>
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-hueso/10 text-ambar"><it.icono className="size-5" aria-hidden="true" /></span>
-                    <span><span className="block">{it.titulo}</span><span className="block text-xs font-normal text-tiza">{it.texto}</span></span>
-                  </button></li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-        {MENU_ENLACES.map((e) => <li key={e.etiqueta}><button type="button" onClick={() => elegir(e)} className={`${ENLACE_MOVIL} bg-hueso/5 text-lg font-extrabold`}><e.icono className="size-5 text-ambar" aria-hidden="true" />{e.etiqueta}</button></li>)}
-      </ul>
-      <a href="#/editor" className="mt-5 flex min-h-12 items-center justify-center gap-2 rounded-full fondo-brasa font-extrabold text-white"><Hammer className="size-5" aria-hidden="true" />Abrir el editor</a>
-      <Redes className="mt-5" />
-    </div>
   );
 }
