@@ -26,7 +26,7 @@ export default function Buscador({ onElegir, onClose }) {
   const caja = useRef(null);
   useCapa(onClose);
   useTrampaFoco(caja);
-  const todo = useMemo(indice, []);
+  const todo = useMemo(() => indice(), []);
   const lista = useMemo(() => todo.filter((x) => sinTildes(`${x.titulo} ${x.texto ?? ''} ${x.grupo}`).includes(sinTildes(q.trim()))).slice(0, 7), [todo, q]);
   const teclas = (e) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setN((i) => Math.min(i + 1, lista.length - 1)); }
