@@ -19,6 +19,11 @@ La interfaz se organiza en dos zonas principales:
 - **Procesamiento Acelerado:** Los cambios de brillo y contraste usan aceleración de hardware para no congelar tu navegador, incluso en imágenes 4K.
 - **Historial Seguro:** La aplicación guarda un máximo de 10 estados para proteger tu memoria RAM.
 
+## Producción en serie (Mi espacio)
+- **Lote de forja:** suelta hasta 20 fotos (o usa las muestras), elige una receta y el formato, y pulsa «Forjar y descargar». Cada lote queda en el historial y suma usos a la receta. El navegador puede pedir permiso para descargar varios archivos.
+- **Kit de formatos:** elige una foto, escribe el sello, su esquina y el encuadre; descarga una medida o las cinco en JPG.
+- El rol Invitado puede ver las vistas previas, pero no descargar.
+
 ## 4. Solución de Problemas
 - **La aplicación va lenta:** Si subes imágenes de más de 8K, el procesamiento a nivel de pixel puede demorar. Intenta usar WebP o bajar la resolución de la foto.
 - **La exportación falla:** Asegúrate de no tener bloqueadores de descargas estrictos activados en tu navegador.
