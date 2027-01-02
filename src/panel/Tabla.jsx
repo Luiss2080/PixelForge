@@ -1,7 +1,8 @@
-import { Eye, Pencil, Trash2, ChevronLeft, ChevronRight, Inbox, Plus } from 'lucide-react';
+import { Eye, Pencil, Trash2, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import Boton from '../components/Boton';
+import Dibujo from '../components/Dibujo';
 
-const accion = 'grid size-9 place-items-center rounded-full transition disabled:opacity-35 disabled:hover:bg-transparent';
+const accion = 'grid size-9 place-items-center rounded-full transition hover:scale-125 disabled:opacity-35 disabled:hover:scale-100 disabled:hover:bg-transparent';
 
 function Acciones({ item, onVer, onEditar, onBorrar, permisos, config }) {
   return (
@@ -16,7 +17,7 @@ function Acciones({ item, onVer, onEditar, onBorrar, permisos, config }) {
 export function EstadoVacio({ config, onNuevo, filtrado, permisos }) {
   return (
     <div className="grid justify-items-center gap-3 px-4 py-14 text-center">
-      <span className="grid size-16 place-items-center rounded-2xl bg-brasa/15 text-ascua"><Inbox className="size-8" aria-hidden="true" /></span>
+      <Dibujo nombre={config.dibujo} className="w-44" />
       <h3 className="text-xl font-extrabold">{filtrado ? 'Nada coincide con tu búsqueda' : `Aún no hay ${config.plural}`}</h3>
       <p className="max-w-sm text-carbon/70">{filtrado ? 'Prueba con otra palabra o quita algún filtro.' : `Crea tu primer ${config.singular} para empezar a trabajar.`}</p>
       {!filtrado && config.puedeCrear !== false && <Boton icono={Plus} disabled={!permisos.puedeEditar} onClick={onNuevo}>Crear {config.singular}</Boton>}
