@@ -26,6 +26,7 @@
   --animate-bambolear: bambolear 3.4s ease-in-out infinite;
   --animate-girar: girar 14s linear infinite;
   --animate-fluir: fluir 14s linear infinite;
+  --animate-luz: luz 5s linear infinite;
   --animate-trazo: trazo 1.2s ease-out both;
 
   @keyframes chispa {
@@ -35,6 +36,7 @@
   }
   @keyframes cinta { to { transform: translateX(-50%); } }
   @keyframes latir { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+  @keyframes luz { from { transform: translateX(-100%); } to { transform: translateX(350%); } }
   @keyframes subir { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   @keyframes flotar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
   /* Golpe de martillo: sube despacio, cae de golpe y rebota. */
