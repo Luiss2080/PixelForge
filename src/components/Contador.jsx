@@ -7,10 +7,11 @@ const animable = () => typeof window.requestAnimationFrame === 'function'
 /** Número que cuenta hasta su valor. Los textos (o «41°», «16,7 MB») se muestran tal cual. */
 export default function Contador({ valor, sufijo = '', duracion = 900 }) {
   const numero = typeof valor === 'number' ? valor : null;
-  const [paso, setPaso] = useState(() => (numero !== null && animable() ? 0 : 1));
+  const anima = numero !== null && animable();
+  const [paso, setPaso] = useState(0);
 
   useEffect(() => {
-    if (numero === null || !animable()) { setPaso(1); return undefined; }
+    if (!anima) return undefined;
     let cuadro;
     const inicio = performance.now();
     const avanzar = (ahora) => {
@@ -21,8 +22,8 @@ export default function Contador({ valor, sufijo = '', duracion = 900 }) {
     cuadro = requestAnimationFrame(avanzar);
     const respaldo = setTimeout(() => setPaso(1), duracion + 1600);
     return () => { cancelAnimationFrame(cuadro); clearTimeout(respaldo); };
-  }, [numero, duracion]);
+  }, [anima, numero, duracion]);
 
   if (numero === null) return <>{valor}{sufijo}</>;
-  return <>{Math.round(numero * paso).toLocaleString('es-BO')}{sufijo}</>;
+  return <>{Math.round(numero * (anima ? paso : 1)).toLocaleString('es-BO')}{sufijo}</>;
 }
