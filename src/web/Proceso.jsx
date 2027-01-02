@@ -23,9 +23,9 @@ export default function Proceso() {
         <ol className="relative mt-12 grid gap-8 md:grid-cols-3">
           <li aria-hidden="true" className="absolute inset-x-[16%] top-0 hidden h-1 rounded-full bg-[repeating-linear-gradient(90deg,var(--color-carbon)_0_14px,transparent_14px_24px)] md:block" />
           {PASOS.map(([Icono, titulo, texto], i) => (
-            <Aparece como="li" key={titulo} retraso={i * 160}>
-              <div className="barrido group relative h-full !overflow-visible rounded-3xl bg-carbon p-8 pt-12 text-center text-hueso shadow-2xl transition duration-300 hover:-translate-y-2">
+            <Aparece como="li" key={titulo} retraso={i * 160} className="relative">
               <span aria-hidden="true" className="absolute -top-6 left-1/2 z-10 grid size-12 -translate-x-1/2 place-items-center rounded-2xl bg-ambar font-display text-xl font-extrabold text-carbon">{i + 1}</span>
+              <div className="barrido group h-full rounded-3xl bg-carbon p-8 pt-12 text-center text-hueso shadow-2xl transition duration-300 hover:-translate-y-2">
               <span className="mx-auto grid size-20 place-items-center rounded-full border-2 border-dashed border-ambar/40 transition group-hover:border-solid"><Icono className="size-10 animate-bambolear text-ambar" aria-hidden="true" /></span>
               <h3 className="mt-4 text-2xl font-extrabold">{titulo}</h3>
               <p className="mt-2 text-hueso/75">{texto}</p>
