@@ -3,6 +3,8 @@ import Logo from '../components/Logo';
 import Redes from '../components/Redes';
 import BandaCierre from './BandaCierre';
 import ContactoFooter from './ContactoFooter';
+import AvisoCookies from './AvisoCookies';
+import Aparece from '../components/Aparece';
 import { irASeccion } from '../lib/router';
 
 const Titulo = ({ children }) => (
@@ -12,7 +14,7 @@ const Titulo = ({ children }) => (
 );
 const Ficha = ({ icono: Icono, children, ...props }) => (
   <button type="button" {...props} className="group flex w-full items-center gap-3 rounded-xl p-1.5 text-left text-hueso/85 transition hover:bg-hueso/5 hover:text-ambar">
-    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-hueso/10 text-ambar transition group-hover:fondo-brasa group-hover:text-white"><Icono className="size-4" aria-hidden="true" /></span>{children}
+    <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-hueso/10 text-ambar transition group-hover:fondo-brasa group-hover:text-white"><Icono className="size-4 group-hover:animate-bambolear" aria-hidden="true" /></span>{children}
   </button>
 );
 
@@ -28,7 +30,8 @@ export default function Footer({ ruta, ir }) {
       <div className="trama-pixeles absolute inset-0 opacity-50" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <BandaCierre />
-        <div className="grid gap-10 border-t border-hueso/15 py-12 text-center lg:grid-cols-[1.15fr_1.4fr_0.9fr_1.3fr] lg:gap-0 lg:text-left">
+        <AvisoCookies />
+        <Aparece className="grid gap-10 border-t border-hueso/15 py-12 text-center lg:grid-cols-[1.15fr_1.4fr_0.9fr_1.3fr] lg:gap-0 lg:text-left">
           <div className="grid content-center justify-items-center gap-4 lg:pr-8">
             <Logo />
             <p className="max-w-xs text-center text-hueso/75">Editor de imágenes en el navegador. Forja tus fotos sin subirlas a ningún servidor.</p>
@@ -39,7 +42,7 @@ export default function Footer({ ruta, ir }) {
           <div className="lg:border-l lg:border-brasa/40 lg:px-8"><Titulo>PixelForge</Titulo>
             <ul className="grid gap-1">{EMPRESA.map(([i, t, f]) => <li key={t}><Ficha icono={i} onClick={f}>{t}</Ficha></li>)}</ul></div>
           <div className="lg:border-l lg:border-brasa/40 lg:pl-8"><Titulo>Hablemos</Titulo><ContactoFooter /></div>
-        </div>
+        </Aparece>
         <div className="flex flex-col items-center justify-between gap-3 border-t border-hueso/15 py-5 text-sm text-tiza sm:flex-row">
           <p>© 2026 PixelForge. Datos, precios y perfiles de ejemplo.</p>
           <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
