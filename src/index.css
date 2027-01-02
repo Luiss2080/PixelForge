@@ -53,6 +53,9 @@
   :focus-visible { @apply outline-2 outline-offset-2 outline-ambar; }
 }
 
+/* Con el menú de celular abierto, los botones flotantes no lo tapan. */
+body.menu-abierto .flotante { display: none; }
+
 /* Trama de píxeles: la metáfora de la marca (celdas de metal al rojo). */
 @utility trama-pixeles {
   background-image:
