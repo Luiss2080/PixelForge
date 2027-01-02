@@ -43,6 +43,7 @@ export default function PanelLayout({ camino, ir }) {
   if (!sesion) return null;
 
   const modulo = moduloDeRuta(camino);
+  const Icono = modulo?.icono ?? Gauge;
   const config = VISTAS[camino];
   const Pagina = PAGINAS[camino] ?? Resumen;
   const salir = () => { cerrarSesion(); ir('/'); };
@@ -52,10 +53,11 @@ export default function PanelLayout({ camino, ir }) {
       <Sidebar camino={camino} sesion={sesion} conteos={{ proyectos: proyectos.length, plantillas: recetas.length, historial: historial.length, lotes: lotes.length }} onSalir={salir}
         plegado={plegado} onPlegar={() => setPlegado(!plegado)} movilAbierto={movil} onCerrarMovil={() => setMovil(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-t-4 border-brasa bg-carbon px-4 py-2.5 text-hueso shadow-lg">
+        <div className="sticky top-0 z-30 flex flex-wrap items-center gap-3 bg-carbon px-4 py-2.5 text-hueso shadow-lg">
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 grid h-1 grid-cols-3"><i className="bg-ambar" /><i className="bg-brasa" /><i className="bg-acero" /></span>
           <button type="button" className="grid size-11 place-items-center rounded-full bg-hueso/10 lg:hidden" onClick={() => setMovil(true)} aria-label="Abrir menú"><Menu className="size-5" /></button>
           <div className="flex items-center gap-2.5">
-            <span className="hidden size-10 place-items-center rounded-xl fondo-brasa text-white sm:grid"><Gauge className="size-5" aria-hidden="true" /></span>
+            <span className="hidden size-10 place-items-center rounded-xl fondo-brasa text-white sm:grid"><Icono className="size-5 animate-bambolear" aria-hidden="true" /></span>
             <div><p className="font-display text-lg font-extrabold leading-tight">Panel de control</p>
               <p className="inline-block rounded-full bg-ambar/20 px-2.5 text-xs font-bold text-ambar">{modulo?.etiqueta ?? 'Resumen'}</p></div>
           </div>
