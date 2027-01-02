@@ -27,9 +27,9 @@ export default function BandaCierre() {
         <div className="flex flex-col gap-2 rounded-3xl border border-brasa/50 bg-hueso/5 p-2 shadow-[0_0_30px_rgb(255_90_31/0.18)] sm:flex-row sm:items-center sm:rounded-full">
           <label className="flex min-w-0 flex-1 items-center gap-2 px-4 py-2">
             <span className="font-extrabold text-ambar">Necesito</span>
-            <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={`${EJEMPLOS[i]}…`} aria-label="Completa la frase: Necesito" className="min-w-0 flex-1 bg-transparent text-hueso placeholder:text-hueso/60 focus:outline-none" />
+            <input value={texto} onChange={(e) => setTexto(e.target.value)} placeholder={`${EJEMPLOS[i]}…`} aria-label="Completa la frase: Necesito" className="min-w-0 flex-1 bg-transparent text-sm text-hueso placeholder:text-hueso/60 focus:outline-none" />
           </label>
-          <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full fondo-brasa px-6 font-extrabold text-white transition hover:brightness-110"><MessageCircle className="size-5" aria-hidden="true" />Enviar por WhatsApp</button>
+          <button type="submit" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full fondo-brasa px-4 text-sm font-extrabold text-white transition hover:brightness-110"><MessageCircle className="size-5" aria-hidden="true" />Enviar por WhatsApp</button>
         </div>
       </form>
     </div>
