@@ -1,6 +1,9 @@
 import { SlidersHorizontal, Layers, ShieldCheck, History, Flame, Download } from 'lucide-react';
 import Titulo from './Titulo';
-import Chispas from '../components/Chispas';
+import Fondo from '../components/Fondo';
+import Aparece from '../components/Aparece';
+
+const COLORES = ['from-ambar to-brasa', 'from-brasa to-ascua', 'from-acero to-acero-osc'];
 
 const FUNCIONES = [
   [SlidersHorizontal, 'Filtros en vivo', 'Brillo, contraste, saturación, tono y desenfoque con vista previa al instante, sin esperar procesos.'],
@@ -13,20 +16,22 @@ const FUNCIONES = [
 
 export default function Funciones() {
   return (
-    <section id="funciones" className="relative scroll-mt-24 overflow-hidden bg-gradient-to-b from-carbon via-ceniza to-carbon py-20">
-      <div className="trama-pixeles absolute inset-0 opacity-70" aria-hidden="true" />
-      <Chispas cantidad={10} />
+    <section id="funciones" className="relative isolate scroll-mt-24 overflow-hidden bg-carbon py-20">
+      <Fondo tipo="fragua" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6">
         <Titulo oscuro etiqueta="Qué hace" titulo="Todo lo que necesitas para" resaltado="dar forma a tus fotos" descripcion="Herramientas pensadas para fotógrafos, tiendas y emprendedores que editan a diario y no quieren instalar nada." />
         <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {FUNCIONES.map(([Icono, titulo, texto], i) => (
-            <li key={titulo} className="group relative overflow-hidden rounded-3xl vidrio p-7 text-center transition duration-300 hover:-translate-y-2 hover:border-ambar/60" style={{ animation: `subir .6s ${i * 0.08}s ease-out both` }}>
-              <span className="mx-auto grid size-16 place-items-center rounded-2xl fondo-brasa text-white shadow-lg shadow-brasa/30 transition duration-300 group-hover:rotate-6 group-hover:scale-110">
-                <Icono className="size-8" aria-hidden="true" />
-              </span>
-              <h3 className="mt-5 text-xl font-extrabold">{titulo}</h3>
-              <p className="mt-2 text-hueso/75">{texto}</p>
-            </li>
+            <Aparece como="li" key={titulo} retraso={(i % 3) * 110}>
+              <div className="barrido group h-full rounded-3xl vidrio p-7 text-center transition duration-300 hover:-translate-y-2 hover:border-ambar/60 hover:shadow-2xl hover:shadow-brasa/20">
+                <span className={`relative mx-auto grid size-16 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${COLORES[i % 3]}`}>
+                  <span className="absolute -inset-2 animate-girar rounded-full border-2 border-dashed border-hueso/20" aria-hidden="true" />
+                  <Icono className="size-8 animate-bambolear" style={{ animationDelay: `${i * 0.4}s` }} aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-xl font-extrabold">{titulo}</h3>
+                <p className="mt-2 text-hueso/75">{texto}</p>
+              </div>
+            </Aparece>
           ))}
         </ul>
       </div>
