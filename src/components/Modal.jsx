@@ -21,7 +21,10 @@ export default function Modal({ titulo, subtitulo, icono: Icono, tono = 'brasa',
       <section role="dialog" aria-modal="true" aria-label={titulo} className={`relative m-auto grid w-full ${ancho} animate-subir overflow-hidden rounded-3xl bg-hueso text-carbon shadow-2xl shadow-black/50 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]`}>
         <aside className={`relative flex flex-col items-center justify-center gap-4 overflow-hidden bg-gradient-to-br p-7 text-center ${TONOS[tono]}`}>
           <div className="trama-pixeles absolute inset-0 opacity-60" aria-hidden="true" />
-          <span className="relative grid size-16 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30">{Icono && <Icono className="size-8" aria-hidden="true" />}</span>
+          <span aria-hidden="true" className="absolute -left-16 -top-16 size-48 animate-girar rounded-full border-[14px] border-dashed border-white/15" />
+          <span aria-hidden="true" className="absolute -bottom-20 -right-14 size-56 animate-girar rounded-full border-[18px] border-dashed border-white/10" style={{ animationDirection: 'reverse' }} />
+          <span aria-hidden="true" className="absolute inset-x-0 bottom-0 grid h-1.5 grid-cols-3"><i className="bg-ambar" /><i className="bg-brasa" /><i className="bg-acero" /></span>
+          <span className="relative grid size-16 place-items-center rounded-2xl bg-white/20 ring-1 ring-white/30">{Icono && <Icono className="size-8 animate-bambolear" aria-hidden="true" />}</span>
           <div className="relative">
             <h2 className="text-2xl font-extrabold leading-tight">{titulo}</h2>
             {subtitulo && <p className="mt-1 text-sm opacity-90">{subtitulo}</p>}
