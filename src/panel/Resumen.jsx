@@ -1,6 +1,9 @@
 import { FolderOpen, Layers, Download, Flame, Hammer, History, ArrowRight } from 'lucide-react';
 import EncabezadoModulo from './EncabezadoModulo';
 import Boton from '../components/Boton';
+import Cifras from './Cifras';
+import Atajos from './produccion/Atajos';
+import { serieDiaria, porcentaje } from '../lib/series';
 import { useColeccion } from '../lib/store';
 import { useSesion } from '../lib/auth';
 import { PROYECTOS } from '../datos/proyectos';
@@ -20,10 +23,10 @@ export default function Resumen() {
   const activas = recetas.filter((r) => r.estado === 'activa');
   const media = activas.length ? Math.round(activas.reduce((s, r) => s + temperaturaForja(r, r.filtro), 0) / activas.length) : 0;
   const cifras = [
-    { icono: FolderOpen, etiqueta: 'Proyectos', valor: proyectos.length, color: '#3aa0ff' },
-    { icono: Layers, etiqueta: 'Recetas activas', valor: activas.length, color: '#10b981' },
-    { icono: Download, etiqueta: 'Exportaciones', valor: exportaciones, color: '#ffb020' },
-    { icono: Flame, etiqueta: 'Temperatura media de recetas', valor: `${media}°`, color: '#ff5a1f' },
+    { icono: FolderOpen, etiqueta: 'Proyectos', valor: proyectos.length, color: '#3aa0ff', serie: serieDiaria(proyectos, 'actualizado') },
+    { icono: Layers, etiqueta: 'Recetas activas', valor: activas.length, color: '#1d6fc4', parte: porcentaje(activas.length, recetas.length) },
+    { icono: Download, etiqueta: 'Exportaciones', valor: exportaciones, color: '#ffb020', serie: serieDiaria(historial.filter((h) => h.tipo === 'exportacion'), 'fecha') },
+    { icono: Flame, etiqueta: 'Temperatura media de recetas', valor: `${media}°`, color: '#ff5a1f', parte: media },
   ];
   const maximo = Math.max(1, ...TIPOS_HISTORIAL.map((t) => historial.filter((h) => h.tipo === t.id).length));
   const recientes = [...historial].sort(porFechaDesc('fecha')).slice(0, 5);
@@ -33,15 +36,8 @@ export default function Resumen() {
     <div className="grid grid-cols-1 gap-5">
       <EncabezadoModulo miga={['Taller', 'Resumen']} icono={Hammer} titulo={`Hola, ${sesion.corto.split(' ')[0]}.`} resaltado="Tu forja está lista" subtitulo="Un vistazo a tus proyectos, recetas y movimientos recientes."
         acciones={<Boton icono={Hammer} href="#/editor">Abrir el editor</Boton>} />
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {cifras.map((c) => (
-          <li key={c.etiqueta} className="rounded-2xl border-b-4 bg-white p-4 text-center shadow-sm" style={{ borderColor: c.color }}>
-            <span className="mx-auto grid size-11 place-items-center rounded-xl text-white" style={{ background: c.color }}><c.icono className="size-5" aria-hidden="true" /></span>
-            <p className={`mt-2 break-words font-display font-extrabold leading-tight tabular-nums ${String(c.valor).length > 9 ? 'text-xl' : 'text-3xl'}`}>{c.valor}</p>
-            <p className="text-sm font-semibold text-carbon/70">{c.etiqueta}</p>
-          </li>
-        ))}
-      </ul>
+      <Cifras cifras={cifras} />
+      <Atajos />
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <section className="min-w-0 rounded-3xl border border-carbon/10 bg-white p-5 shadow-sm">
           <h2 className="flex items-center justify-center gap-2 text-lg font-extrabold"><History className="size-5 text-brasa" aria-hidden="true" />Actividad por tipo</h2>
