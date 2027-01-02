@@ -4,6 +4,7 @@ import { porFechaDesc, porTexto, porNumeroDesc } from '../../lib/lista';
 import { temperaturaForja, nombreTemperatura } from '../../filters';
 import { formatearFecha } from '../../lib/fechas';
 import Boton from '../../components/Boton';
+import { porcentaje } from '../../lib/series';
 import { Hammer } from 'lucide-react';
 
 const ESTADOS = [{ id: 'activa', etiqueta: 'Activas' }, { id: 'borrador', etiqueta: 'Borradores' }];
@@ -11,7 +12,7 @@ const ETIQ = { activa: 'Activa', borrador: 'Borrador' };
 const num = (id, etiqueta, min, max) => ({ id, etiqueta, tipo: 'number', min, requerido: true, max });
 
 export const plantillasConfig = {
-  id: 'plantillas', clave: 'plantillas', semilla: PLANTILLAS, singular: 'receta', articulo: 'a', plural: 'recetas', icono: Layers,
+  id: 'plantillas', clave: 'plantillas', semilla: PLANTILLAS, singular: 'receta', articulo: 'a', plural: 'recetas', icono: Layers, dibujo: 'recetas',
   miga: ['Biblioteca', 'Recetas'], titulo: 'Recetas de', resaltado: 'forja', subtitulo: 'Conjuntos de ajustes que se aplican a cualquier foto con un clic.',
   ayudaNuevo: 'Define ajustes reutilizables', tipoHistorial: 'plantilla',
   avisoBorrar: 'Los proyectos que ya la usaron conservan su resultado.',
@@ -28,9 +29,9 @@ export const plantillasConfig = {
     const top = [...items].sort(porNumeroDesc('usos'))[0];
     return [
       { icono: Layers, etiqueta: 'Recetas en total', valor: items.length, color: '#3aa0ff' },
-      { icono: CheckCircle2, etiqueta: 'Activas', valor: items.filter((x) => x.estado === 'activa').length, color: '#10b981' },
+      { icono: CheckCircle2, etiqueta: 'Activas', valor: items.filter((x) => x.estado === 'activa').length, color: '#1d6fc4', parte: porcentaje(items.filter((x) => x.estado === 'activa').length, items.length) },
       { icono: Repeat, etiqueta: 'Usos acumulados', valor: items.reduce((s, x) => s + x.usos, 0), color: '#ffb020' },
-      { icono: Sparkles, etiqueta: 'La más usada', valor: top ? top.nombre : 'Aún ninguna', color: '#ff5a1f' },
+      { icono: Sparkles, etiqueta: 'La más usada', valor: top ? top.nombre : 'Aún ninguna', color: '#ff5a1f', nota: top ? `${top.usos} usos` : undefined },
     ];
   },
   columnas: [
