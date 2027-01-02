@@ -4,6 +4,8 @@ import Logo from '../components/Logo';
 import Redes from '../components/Redes';
 import Chispas from '../components/Chispas';
 import Boton from '../components/Boton';
+import Escena from './Escena';
+import { CaraChispa } from '../web/CaraChispa';
 import { ROLES, cuentasRapidas, validarAcceso, crearSesion } from '../lib/auth';
 import { agregarHistorial } from '../lib/store';
 import { HISTORIAL } from '../datos/historial';
@@ -32,13 +34,15 @@ export default function Login({ ir }) {
   };
 
   return (
-    <main className="relative isolate grid min-h-screen place-items-center overflow-hidden bg-carbon px-4 py-10">
+    <main className="relative isolate grid min-h-screen content-center items-center gap-10 overflow-hidden bg-carbon px-4 py-10 lg:grid-cols-[1.1fr_1fr] lg:px-10">
       <div className="trama-pixeles absolute inset-0 -z-10" aria-hidden="true" />
       <div className="absolute left-1/2 top-1/3 -z-10 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brasa/30 blur-[140px]" aria-hidden="true" />
       <div className="absolute -bottom-40 -right-20 -z-10 size-[28rem] rounded-full bg-acero/25 blur-[120px]" aria-hidden="true" />
       <Chispas cantidad={20} className="-z-10" />
-      <section className="w-full max-w-md animate-subir rounded-3xl bg-hueso p-7 text-center text-carbon shadow-2xl shadow-black/60 ring-1 ring-ambar/40 sm:p-9">
-        <a href="#/" className="inline-block" aria-label="Volver al inicio"><Logo claro /></a>
+      <Escena />
+      <section className="relative mx-auto mt-8 w-full max-w-md animate-subir lg:order-last rounded-3xl bg-hueso p-7 text-center text-carbon shadow-2xl shadow-black/60 ring-1 ring-ambar/40 sm:p-9">
+        <span aria-hidden="true" className="absolute -top-10 left-1/2 grid size-20 -translate-x-1/2 place-items-center rounded-full bg-carbon ring-4 ring-brasa"><CaraChispa className="size-14 animate-flotar" /></span>
+        <a href="#/" className="mt-5 inline-block" aria-label="Volver al inicio"><Logo claro /></a>
         <h1 className="mt-5 text-3xl font-extrabold">Entra a <span className="text-ascua">tu espacio</span></h1>
         <p className="mt-1 text-carbon/70">Proyectos, recetas e historial en un solo lugar.</p>
 
