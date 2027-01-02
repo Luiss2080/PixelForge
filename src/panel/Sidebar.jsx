@@ -27,8 +27,8 @@ export default function Sidebar({ camino, conteos, sesion, onSalir, plegado, onP
             const Icono = c.icono;
             return (
               <section key={c.id} className="rounded-2xl bg-hueso/5">
-                <button type="button" aria-expanded={abierta} onClick={() => setCerradas({ ...cerradas, [c.id]: abierta })} title={compacto ? c.titulo : undefined} className="flex w-full items-center gap-3 rounded-2xl p-2.5 text-left hover:bg-hueso/5">
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl fondo-brasa text-white"><Icono className="size-5" aria-hidden="true" /></span>
+                <button type="button" aria-expanded={abierta} onClick={() => setCerradas({ ...cerradas, [c.id]: abierta })} title={compacto ? c.titulo : undefined} className="group/cat flex w-full items-center gap-3 rounded-2xl p-2.5 text-left hover:bg-hueso/5">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl fondo-brasa text-white transition duration-300 group-hover/cat:-rotate-12 group-hover/cat:scale-110"><Icono className="size-5" aria-hidden="true" /></span>
                   {!compacto && <><span className="min-w-0 flex-1"><span className="block font-extrabold leading-tight">{c.titulo}</span><span className="block truncate text-xs text-tiza">{c.subtitulo}</span></span>
                     <ChevronDown className={`size-4 shrink-0 text-tiza transition ${abierta ? 'rotate-180' : ''}`} aria-hidden="true" /></>}
                 </button>
@@ -40,11 +40,11 @@ export default function Sidebar({ camino, conteos, sesion, onSalir, plegado, onP
                       return (
                         <li key={m.id}>
                           <a href={`#${m.ruta}`} onClick={onCerrarMovil} aria-current={activo ? 'page' : undefined} title={compacto ? m.etiqueta : undefined}
-                            className={`group flex min-h-11 items-center gap-2.5 rounded-xl border px-2 py-1.5 text-sm font-semibold transition ${compacto ? 'justify-center' : ''} ${activo ? 'border-ambar bg-ambar/15 text-ambar' : 'border-transparent hover:bg-hueso/10'}`}>
-                            <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${activo ? 'bg-ambar text-carbon' : 'bg-hueso/10'}`}><MI className="size-4" aria-hidden="true" /></span>
+                            className={`group flex min-h-11 items-center gap-2.5 rounded-xl border px-2 py-1.5 text-sm font-semibold transition ${compacto ? 'justify-center' : ''} ${activo ? 'border-ambar bg-ambar/15 text-ambar' : 'border-transparent hover:translate-x-1 hover:bg-hueso/10'}`}>
+                            <span className={`grid size-8 shrink-0 place-items-center rounded-lg ${activo ? 'bg-ambar text-carbon' : 'bg-hueso/10'}`}><MI className="size-4 group-hover:animate-bambolear" aria-hidden="true" /></span>
                             {!compacto && <><span className="flex-1">{m.etiqueta}</span>
                               {m.contar && <span className="rounded-full bg-hueso/15 px-2 py-0.5 text-xs font-bold tabular-nums">{conteos[m.contar] ?? 0}</span>}
-                              {activo && <span className="size-2 rounded-full bg-ambar" aria-hidden="true" />}</>}
+                              {activo && <span className="size-2 animate-latir rounded-full bg-ambar" aria-hidden="true" />}</>}
                           </a>
                         </li>
                       );
