@@ -5,6 +5,7 @@ import { leerValor } from '../../lib/store';
 import { porFechaDesc, porTexto, porNumeroDesc } from '../../lib/lista';
 import { formatearFechaHora, formatearPeso, hace } from '../../lib/fechas';
 import Boton from '../../components/Boton';
+import { serieDiaria, porcentaje } from '../../lib/series';
 
 const claseEstado = (id) => ESTADOS_PROYECTO.find((e) => e.id === id)?.clase ?? '';
 const nombreReceta = (id) => leerValor('plantillas', PLANTILLAS).find((p) => p.id === id)?.nombre ?? 'Sin receta';
@@ -24,7 +25,7 @@ const campos = [
 ];
 
 export const proyectosConfig = {
-  id: 'proyectos', clave: 'proyectos', semilla: PROYECTOS, singular: 'proyecto', plural: 'proyectos', icono: FolderOpen,
+  id: 'proyectos', clave: 'proyectos', semilla: PROYECTOS, singular: 'proyecto', plural: 'proyectos', icono: FolderOpen, dibujo: 'proyectos',
   miga: ['Biblioteca', 'Proyectos'], titulo: 'Mis', resaltado: 'proyectos', subtitulo: 'Todas las fotos que estás forjando, con su cliente, medidas y estado.',
   ayudaNuevo: 'Registra el trabajo de un cliente', tipoHistorial: 'edicion',
   accionesExtra: <Boton variante="borde" icono={Hammer} href="#/editor">Abrir el editor</Boton>,
@@ -38,9 +39,9 @@ export const proyectosConfig = {
     { id: 'peso', etiqueta: 'Mayor peso', fn: porNumeroDesc('peso') },
   ],
   cifras: (items) => [
-    { icono: FolderOpen, etiqueta: 'Proyectos en total', valor: items.length, color: '#3aa0ff' },
-    { icono: CheckCircle2, etiqueta: 'Terminados', valor: items.filter((x) => x.estado === 'terminado').length, color: '#10b981' },
-    { icono: FileEdit, etiqueta: 'En borrador', valor: items.filter((x) => x.estado === 'borrador').length, color: '#ffb020' },
+    { icono: FolderOpen, etiqueta: 'Proyectos en total', valor: items.length, color: '#3aa0ff', serie: serieDiaria(items, 'actualizado'), nota: 'Movimiento de 7 días' },
+    { icono: CheckCircle2, etiqueta: 'Terminados', valor: items.filter((x) => x.estado === 'terminado').length, color: '#1d6fc4', parte: porcentaje(items.filter((x) => x.estado === 'terminado').length, items.length) },
+    { icono: FileEdit, etiqueta: 'En borrador', valor: items.filter((x) => x.estado === 'borrador').length, color: '#ffb020', parte: porcentaje(items.filter((x) => x.estado === 'borrador').length, items.length) },
     { icono: HardDrive, etiqueta: 'Peso acumulado', valor: formatearPeso(items.reduce((s, x) => s + x.peso, 0)), color: '#ff5a1f' },
   ],
   columnas: [
