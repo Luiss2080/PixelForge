@@ -62,7 +62,7 @@ export default function Resumen() {
           <ul className="mt-4 grid grid-cols-1 gap-2">
             {ultimos.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 rounded-xl bg-carbon/5 px-4 py-3 text-sm">
-                <span className="min-w-0"><span className="block truncate font-bold">{p.nombre}</span><span className="text-carbon/70">{p.cliente}</span></span>
+                <span className="min-w-0"><span className="block break-words font-bold">{p.nombre}</span><span className="text-carbon/70">{p.cliente}</span></span>
                 <span className="shrink-0 rounded-full bg-carbon px-3 py-1 text-xs font-bold text-hueso">{etiquetaEstado(p.estado)}</span>
               </li>
             ))}
