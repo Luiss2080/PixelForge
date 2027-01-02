@@ -1,4 +1,5 @@
-import { Hammer, Play, ShieldCheck, Star } from 'lucide-react';
+import { Hammer, Play, ShieldCheck, Layers, Crop, WifiOff } from 'lucide-react';
+import Yunque from '../components/Yunque';
 import Boton from '../components/Boton';
 import Chispas from '../components/Chispas';
 import Comparador from '../components/Comparador';
@@ -19,7 +20,7 @@ export default function Hero({ ruta, ir }) {
           <p className="mx-auto inline-flex items-center gap-2 rounded-full border border-ambar/40 bg-ambar/10 px-4 py-1.5 text-sm font-bold text-ambar lg:mx-0">
             <ShieldCheck className="size-4" aria-hidden="true" /> Tus fotos nunca salen de tu equipo
           </p>
-          <h1 className="mt-6 text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
+          <h1 className="mt-6 animate-subir text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl xl:text-7xl">
             Forja cada foto <span className="texto-brasa">hasta que brille</span>
           </h1>
           <p className="mx-auto mt-6 max-w-xl text-lg text-hueso/80 lg:mx-0">
@@ -29,16 +30,22 @@ export default function Hero({ ruta, ir }) {
             <Boton icono={Hammer} href="#/editor" className="w-full sm:w-auto">Abrir el editor gratis</Boton>
             <Boton variante="borde" icono={Play} className="w-full sm:w-auto" onClick={() => irASeccion('demo', ruta, ir)}>Probar la demo</Boton>
           </div>
-          <p className="mt-6 flex items-center justify-center gap-2 text-sm text-tiza lg:justify-start">
-            <span className="flex text-ambar" aria-hidden="true">{Array.from({ length: 5 }, (_, i) => <Star key={i} className="size-4 fill-current" />)}</span>
-            Opiniones de ejemplo de fotógrafos de Santa Cruz
-          </p>
+          <ul className="mt-8 grid grid-cols-3 gap-2 sm:gap-3">
+            {[[Layers, 'Lote de forja', 'text-ambar'], [Crop, 'Cinco formatos', 'text-brasa'], [WifiOff, 'Sin subir nada', 'text-acero']].map(([Icono, texto, color]) => (
+              <li key={texto} className="grid justify-items-center gap-1.5 rounded-2xl vidrio px-2 py-3 text-xs font-bold transition hover:-translate-y-1 sm:text-sm">
+                <Icono className={`size-6 animate-bambolear ${color}`} aria-hidden="true" />{texto}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="relative animate-flotar">
+        <div className="relative lg:pt-20">
+          <div className="pointer-events-none absolute -top-8 right-2 z-10 hidden lg:block"><Yunque className="w-44" /></div>
+          <div className="relative animate-flotar">
           <div className="absolute -inset-3 rounded-[2rem] fondo-brasa opacity-70 blur-xl" aria-hidden="true" />
           <div className="relative rounded-[1.75rem] border border-hueso/15 bg-ceniza p-3 shadow-2xl">
             <Comparador src="/muestras/atardecer.svg" filtro={FORJADA} alt="Ilustración de un atardecer en la llanura cruceña" inicio={45} />
             <p className="px-2 pb-1 pt-3 text-center text-sm text-tiza">Arrastra la línea: así cambia una imagen al forjarla.</p>
+          </div>
           </div>
         </div>
       </div>
