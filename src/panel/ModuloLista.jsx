@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import Boton from '../components/Boton';
 import EncabezadoModulo from './EncabezadoModulo';
 import Controles from './Controles';
+import Cifras from './Cifras';
 import { Tabla, Paginacion, EstadoVacio } from './Tabla';
 import { ModalFormulario, ModalVer, ModalBorrar } from './ModalesCrud';
 import { useColeccion, agregarHistorial } from '../lib/store';
@@ -45,18 +46,10 @@ export default function ModuloLista({ config }) {
 
   return (
     <div className="grid grid-cols-1 gap-5">
-      <EncabezadoModulo miga={config.miga} icono={config.icono} titulo={config.titulo} resaltado={config.resaltado} subtitulo={config.subtitulo}
+      <EncabezadoModulo miga={config.miga} icono={config.icono} dibujo={config.dibujo} titulo={config.titulo} resaltado={config.resaltado} subtitulo={config.subtitulo}
         acciones={<>{config.accionesExtra}{config.puedeCrear !== false && <Boton icono={Plus} disabled={!permisos.puedeEditar} title={permisos.puedeEditar ? undefined : 'Tu rol solo puede mirar'} onClick={() => setModal({ tipo: 'form' })}>Nuev{config.articulo ?? 'o'} {config.singular}</Boton>}</>} />
 
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {config.cifras(items).map((c) => (
-          <li key={c.etiqueta} className="rounded-2xl border-b-4 bg-white p-4 text-center shadow-sm" style={{ borderColor: c.color }}>
-            <span className="mx-auto grid size-11 place-items-center rounded-xl text-white" style={{ background: c.color }}><c.icono className="size-5" aria-hidden="true" /></span>
-            <p className={`mt-2 break-words font-display font-extrabold leading-tight tabular-nums ${String(c.valor).length > 9 ? 'text-xl' : 'whitespace-nowrap text-3xl'}`}>{c.valor}</p>
-            <p className="text-sm font-semibold text-carbon/70">{c.etiqueta}</p>
-          </li>
-        ))}
-      </ul>
+      <Cifras cifras={config.cifras(items)} />
 
       <Controles nombre={config.plural} busqueda={busqueda} onBusqueda={(v) => { setBusqueda(v); setPagina(1); }} filtros={config.filtros} valores={filtros}
         onFiltro={(k, v) => { setFiltros({ ...filtros, [k]: v }); setPagina(1); }} ordenes={config.ordenes} orden={orden} onOrden={(v) => { setOrden(v); setPagina(1); }}
