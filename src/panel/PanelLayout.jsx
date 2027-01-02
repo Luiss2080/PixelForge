@@ -6,6 +6,8 @@ import Redes from '../components/Redes';
 import ModuloLista from './ModuloLista';
 import Resumen from './Resumen';
 import Ajustes from './Ajustes';
+import Lote from './produccion/Lote';
+import Formatos from './produccion/Formatos';
 import { proyectosConfig } from './modulos/proyectos';
 import { plantillasConfig } from './modulos/plantillas';
 import { historialConfig } from './modulos/historial';
@@ -17,6 +19,7 @@ import { PLANTILLAS } from '../datos/plantillas';
 import { HISTORIAL } from '../datos/historial';
 import { formatearFechaHora } from '../lib/fechas';
 
+const PAGINAS = { '/panel/lote': Lote, '/panel/formatos': Formatos, '/panel/ajustes': Ajustes };
 const VISTAS = { '/panel/proyectos': proyectosConfig, '/panel/recetas': plantillasConfig, '/panel/historial': historialConfig };
 
 export default function PanelLayout({ camino, ir }) {
@@ -28,6 +31,7 @@ export default function PanelLayout({ camino, ir }) {
   const proyectos = useColeccion('proyectos', PROYECTOS).items;
   const recetas = useColeccion('plantillas', PLANTILLAS).items;
   const historial = useColeccion('historial', HISTORIAL).items;
+  const lotes = useColeccion('lotes', []).items;
 
   useEffect(() => { if (!sesion) ir('/login'); }, [sesion, ir]);
   useEffect(() => {
@@ -40,11 +44,12 @@ export default function PanelLayout({ camino, ir }) {
 
   const modulo = moduloDeRuta(camino);
   const config = VISTAS[camino];
+  const Pagina = PAGINAS[camino] ?? Resumen;
   const salir = () => { cerrarSesion(); ir('/'); };
 
   return (
     <div className="flex min-h-screen bg-cal text-carbon">
-      <Sidebar camino={camino} sesion={sesion} conteos={{ proyectos: proyectos.length, plantillas: recetas.length, historial: historial.length }} onSalir={salir}
+      <Sidebar camino={camino} sesion={sesion} conteos={{ proyectos: proyectos.length, plantillas: recetas.length, historial: historial.length, lotes: lotes.length }} onSalir={salir}
         plegado={plegado} onPlegar={() => setPlegado(!plegado)} movilAbierto={movil} onCerrarMovil={() => setMovil(false)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="sticky top-0 z-30 flex flex-wrap items-center gap-3 border-t-4 border-brasa bg-carbon px-4 py-2.5 text-hueso shadow-lg">
@@ -61,7 +66,7 @@ export default function PanelLayout({ camino, ir }) {
           <Redes tamano="sm" className="hidden md:flex" />
         </div>
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 sm:p-6">
-          {config ? <ModuloLista key={camino} config={config} /> : camino === '/panel/ajustes' ? <Ajustes ir={ir} /> : <Resumen ir={ir} />}
+          {config ? <ModuloLista key={camino} config={config} /> : <Pagina ir={ir} />}
         </main>
         <p className="px-4 pb-4 text-center text-xs text-carbon/60">PixelForge · datos de ejemplo guardados solo en este navegador.</p>
       </div>
