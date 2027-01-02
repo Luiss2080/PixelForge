@@ -9,6 +9,40 @@ Editor de imágenes en el navegador: filtros en vivo, **recetas de forja** reuti
 - **Mi espacio** (`#/panel`): resumen, proyectos, recetas, historial y ajustes, con Ctrl K, roles y modales Nuevo/Ver/Editar/Borrar.
 - Todos los datos (clientes, CI, teléfonos, perfiles de redes) son **de ejemplo** y viven solo en el navegador.
 
+## Capturas
+
+### Portada
+
+![Portada](docs/screenshots/web-portada.png)
+
+### Menú desplegable
+
+![Menú desplegable](docs/screenshots/web-megamenu.png)
+
+### Chispa: arma tu receta
+
+![Chispa: arma tu receta](docs/screenshots/web-chat.png)
+
+### Ingreso
+
+![Ingreso](docs/screenshots/login.png)
+
+### Panel: resumen
+
+![Panel: resumen](docs/screenshots/panel-resumen.png)
+
+### Lote de forja
+
+![Lote de forja](docs/screenshots/panel-lote.png)
+
+### Kit de formatos
+
+![Kit de formatos](docs/screenshots/panel-formatos.png)
+
+### Editor
+
+![Editor](docs/screenshots/editor-vacio.png)
+
 ## Desarrollo
 ```
 npm install
